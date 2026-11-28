@@ -16,6 +16,7 @@ Final sürümde her gereksinimin nerede ve nasıl doğrulandığı. "Otomatik" s
 | Modül | Kontrol | Doğrulama | Türü |
 |---|---|---|---|
 | Kimlik doğrulama | Yanlış şifre, 5 denemede kilit, rol yönlendirmesi, anti-forgery | `KritikKurallarTestleri`, `SayfaTestleri` | Otomatik |
+| Şifre sıfırlama | Kod e-postayla gelir, tek kullanımlık, 15 dk, 5 hatalı denemede iptal, dakikada 1 istek, kayıtsız e-postada aynı mesaj, zayıf şifre reddi, yeni şifreyle giriş | `SifreSifirlamaTestleri`, `SifreSifirlamaWebTestleri` | Otomatik |
 | Randevu | Slot sınırları (09:00, öğle arası, 17:00), geçmiş saat, durum geçişleri | `SinirDurumlariTestleri`, `KritikKurallarTestleri` | Otomatik |
 | Yönlendirme | Puan hesabı, eşitlik, boş giriş | `KritikKurallarTestleri` | Otomatik |
 | E-posta | Başarılı gönderim, 401, 429 + Retry-After, 5xx, zaman aşımı, anahtar yok | `BrevoEpostaGondericiTestleri`, `HatirlatmaVeKuyrukTestleri` | Otomatik (sahte HTTP) |

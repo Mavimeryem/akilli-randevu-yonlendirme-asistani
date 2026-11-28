@@ -1,4 +1,5 @@
-using AkilliRandevu.Business.Abstract;
+﻿using AkilliRandevu.Business.Abstract;
+using AkilliRandevu.Business.Concrete;
 using AkilliRandevu.Business.Dtos;
 using AkilliRandevu.Web.Infrastructure;
 using AkilliRandevu.Web.Models;
@@ -12,10 +13,14 @@ namespace AkilliRandevu.Web.Controllers;
 public class HesapController : Controller
 {
     private readonly IKullaniciService _kullaniciService;
+    private readonly ISifreSifirlamaService _sifreSifirlama;
+    private readonly UygulamaBilgisi _uygulama;
 
-    public HesapController(IKullaniciService kullaniciService)
+    public HesapController(IKullaniciService kullaniciService, ISifreSifirlamaService sifreSifirlama, UygulamaBilgisi uygulama)
     {
         _kullaniciService = kullaniciService;
+        _sifreSifirlama = sifreSifirlama;
+        _uygulama = uygulama;
     }
 
     [HttpGet]
@@ -109,4 +114,59 @@ public class HesapController : Controller
     [HttpGet]
     [AllowAnonymous]
     public IActionResult ErisimEngellendi() => View();
+
+    // ---------------- Şifremi unuttum: e-postaya kod → yeni şifre ----------------
+
+    [HttpGet]
+    [AllowAnonymous]
+    public IActionResult SifremiUnuttum(string? eposta = null) =>
+        View(new SifremiUnuttumViewModel { Eposta = eposta ?? "" });
+
+    [HttpPost]
+    [AllowAnonymous]
+    public async Task<IActionResult> SifremiUnuttum(SifremiUnuttumViewModel model, CancellationToken ct)
+    {
+        if (!ModelState.IsValid)
+            return View(model);
+
+        var sonuc = await _sifreSifirlama.KodGonderAsync(model.Eposta, ct);
+        if (sonuc.BeklemeSaniye is int sn)
+        {
+            ModelState.AddModelError("", $"Kısa süre önce kod istendi. {sn} saniye sonra tekrar deneyin.");
+            return View(model);
+        }
+
+        // Mesaj e-posta kayıtlı olsun olmasın aynıdır (hangi e-postaların kayıtlı olduğu anlaşılmasın).
+        TempData["Mesaj"] = "Bu e-posta adresi kayıtlıysa 6 haneli doğrulama kodu gönderildi. Kod 15 dakika geçerlidir.";
+
+        // E-posta servisi kapalıyken kod yalnızca DEMO sürümünde ekranda gösterilir; gerçek kullanımda asla.
+        if (sonuc.EpostaKapali && _uygulama.DemoModu && sonuc.DemoKodu is not null)
+            TempData["DemoKod"] = sonuc.DemoKodu;
+
+        return RedirectToAction(nameof(SifreSifirla), new { eposta = model.Eposta });
+    }
+
+    [HttpGet]
+    [AllowAnonymous]
+    public IActionResult SifreSifirla(string? eposta = null) =>
+        View(new SifreSifirlaViewModel { Eposta = eposta ?? "" });
+
+    [HttpPost]
+    [AllowAnonymous]
+    public async Task<IActionResult> SifreSifirla(SifreSifirlaViewModel model)
+    {
+        if (ModelState.IsValid)
+        {
+            var sonuc = await _sifreSifirlama.SifreyiSifirlaAsync(model.Eposta, model.Kod, model.YeniSifre);
+            if (sonuc.Basarili)
+            {
+                TempData["Mesaj"] = "Şifreniz güncellendi. Yeni şifrenizle giriş yapabilirsiniz.";
+                return RedirectToAction(nameof(Giris));
+            }
+            ModelState.AddModelError("", sonuc.Hata!);
+        }
+
+        model.YeniSifre = model.YeniSifreTekrar = "";
+        return View(model);
+    }
 }

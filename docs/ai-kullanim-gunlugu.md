@@ -136,6 +136,7 @@ Bu hafta yapay zekâ hem geliştirme aracı hem de **ürünün parçası** olara
 | Demo senaryosu ve sunum anahattı | Claude (Claude Code) | Sıra ve süre planı | Slayt metinleri öğrenci tarafından yazılacak |
 | CHANGELOG ve sürüm etiketi | Claude (Claude Code) | Sürüm notları | Commit geçmişiyle karşılaştırıldı |
 | Teslim öncesi eksik taraması | Claude (Claude Code) | Haftalık tablolarla karşılaştırma | 9. haftanın "Takvim Bildirim" maddesi eksik bulundu; `.ics` takvim bildirimi ve 9 test eklendi |
+| Şifremi unuttum | Claude (Claude Code) | E-postaya kodla şifre sıfırlama ve güvenlik önlemleri | Kod özeti, süre, deneme ve istek sınırları, enumeration koruması; 13 test, canlı sitede ekranlar kontrol edildi |
 | Arayüz tasarımı | Claude (Claude Code) | Renk teması, karşılama alanı, kartlar, ikonlar | Masaüstü, telefon (390 px) ve üç rolün sayfaları ekran görüntüsüyle kontrol edildi; boş hata kutusu ve gri form alanları düzeltildi |
 
 ---

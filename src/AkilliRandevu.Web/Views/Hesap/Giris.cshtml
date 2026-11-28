@@ -22,7 +22,10 @@
                 <span asp-validation-for="Eposta" class="text-danger"></span>
             </div>
             <div class="mb-3">
-                <label asp-for="Sifre" class="form-label"></label>
+                <div class="d-flex justify-content-between align-items-baseline">
+                    <label asp-for="Sifre" class="form-label"></label>
+                    <a asp-action="SifremiUnuttum" class="small">Şifremi unuttum</a>
+                </div>
                 <input asp-for="Sifre" class="form-control" autocomplete="current-password" />
                 <span asp-validation-for="Sifre" class="text-danger"></span>
             </div>

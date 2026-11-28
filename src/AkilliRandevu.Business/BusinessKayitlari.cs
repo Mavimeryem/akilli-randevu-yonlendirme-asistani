@@ -36,6 +36,7 @@ public static class BusinessKayitlari
         services.AddSingleton<ISifreHasher, Pbkdf2SifreHasher>();
         services.AddSingleton<IGirisDenemeTakipcisi, BellekGirisDenemeTakipcisi>();
         services.AddScoped<IKullaniciService, KullaniciService>();
+        services.AddScoped<ISifreSifirlamaService, SifreSifirlamaService>();
         services.AddScoped<IRandevuService, RandevuService>();
         services.AddScoped<IBelirtiService, BelirtiService>();
         services.AddScoped<IHastaGecmisiService, HastaGecmisiService>();

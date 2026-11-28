@@ -97,7 +97,8 @@ public class KullaniciService : IKullaniciService
 
     public Task<List<Kullanici>> TumKullanicilarAsync() => _kullanicilar.GetTumuProfilleriyleAsync();
 
-    private static List<string> SifreKurallariniDenetle(string sifre)
+    /// <summary>Kayıt ve şifre sıfırlamada ortak şifre kuralı.</summary>
+    public static List<string> SifreKurallariniDenetle(string sifre)
     {
         var hatalar = new List<string>();
         if (sifre.Length < MinimumSifreUzunlugu)

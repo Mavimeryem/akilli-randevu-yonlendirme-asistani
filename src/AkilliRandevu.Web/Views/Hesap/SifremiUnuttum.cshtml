@@ -1,0 +1,37 @@
+@model SifremiUnuttumViewModel
+@{
+    ViewData["Title"] = "Şifremi unuttum";
+}
+
+<div class="row justify-content-center py-md-4">
+    <div class="col-md-7 col-lg-5">
+      <div class="ar-panel">
+        <div class="text-center mb-4">
+            <span class="ar-ikon-kutu ana mb-3"><partial name="_Ikon" model="@("kalkan")" /></span>
+            <h1 class="h3 mb-1">Şifremi unuttum</h1>
+            <p class="text-muted small mb-0">Kayıtlı e-posta adresinizi girin; şifrenizi yenilemeniz için 6 haneli bir doğrulama kodu gönderelim.</p>
+        </div>
+
+        <form asp-action="SifremiUnuttum" method="post">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+            <div class="mb-3">
+                <label asp-for="Eposta" class="form-label"></label>
+                <input asp-for="Eposta" class="form-control" autocomplete="email" autofocus />
+                <span asp-validation-for="Eposta" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg w-100">Kod gönder</button>
+        </form>
+
+        <p class="mt-4 mb-0 text-center small">
+            Kodunuz zaten var mı? <a asp-action="SifreSifirla" asp-route-eposta="@Model.Eposta" class="fw-semibold">Kodu girin</a>
+            · <a asp-action="Giris">Girişe dön</a>
+        </p>
+      </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

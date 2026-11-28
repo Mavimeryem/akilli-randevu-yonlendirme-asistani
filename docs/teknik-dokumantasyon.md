@@ -6,7 +6,7 @@ ASP.NET Core MVC (.NET 10) web uygulaması. Katmanlar: Web → Business → Data
 ## 2. Modüller
 | Modül | Hafta | Belge | Ana sınıflar |
 |---|---|---|---|
-| Kimlik doğrulama ve roller | 5 | [guvenlik-notu.md](guvenlik-notu.md) | `KullaniciService`, `Pbkdf2SifreHasher`, `BellekGirisDenemeTakipcisi`, `HesapController` |
+| Kimlik doğrulama, roller, şifre sıfırlama | 5, 15 | [guvenlik-notu.md](guvenlik-notu.md) | `KullaniciService`, `SifreSifirlamaService`, `Pbkdf2SifreHasher`, `BellekGirisDenemeTakipcisi`, `HesapController` |
 | Randevu takvimi ve yönetimi | 6 | [randevu-modulu.md](randevu-modulu.md) | `RandevuService`, `SlotUretici`, `RandevuDurumKurallari` |
 | Belirti girişi ve kural tabanlı yönlendirme | 7 | [belirti-yonlendirme.md](belirti-yonlendirme.md) | `BelirtiService`, `YonlendirmeMotoru` |
 | E-posta ve takvim bildirimi, hatırlatma | 9 | [bildirim-entegrasyonu.md](bildirim-entegrasyonu.md) | `BrevoEpostaGonderici`, `EpostaKuyrugu`, `HatirlatmaServisi`, `TakvimDosyasi` |
@@ -25,6 +25,8 @@ Projenin dışarıya açık bir JSON API'si yok; tüm işlevler sunucu tarafınd
 | GET | `/saglik` | herkes | Sağlık kontrolü ("Healthy") |
 | GET/POST | `/Hesap/Giris`, `/Hesap/Kayit` | anonim | Giriş, hasta kaydı |
 | POST | `/Hesap/Cikis` | giriş yapmış | Çıkış |
+| GET/POST | `/Hesap/SifremiUnuttum` | anonim | E-postaya 6 haneli şifre sıfırlama kodu (dakikada 1) |
+| GET/POST | `/Hesap/SifreSifirla` | anonim | Kod + yeni şifre (15 dk, 5 deneme, tek kullanımlık) |
 | GET/POST | `/Belirti/Giris` | Hasta | Belirti girişi (+ isteğe bağlı yapay zekâ onayı) |
 | GET | `/Belirti/Sonuc/{id}` | Hasta (sahibi) | Yönlendirme sonucu |
 | GET | `/Belirti/Kayitlarim` | Hasta | Belirti kayıtları |
@@ -81,4 +83,4 @@ ASP.NET Core'da `Bolum:Alan` ayarı ortam değişkeni olarak `Bolum__Alan` yazı
 - 9. haftadan sonraki migration'lar, geliştirme bilgisayarında `dotnet ef` çalışmadığı için elle yazıldı. Doğrulukları CI'da `has-pending-model-changes` ve migration testleriyle kontrol ediliyor.
 
 ## 8. Güvenlik özeti
-Tuzlu PBKDF2 parola hash'i; 5 hatalı girişte 15 dk kilit; HttpOnly, SameSite ve Secure çerez; bütün POST'larda anti-forgery; sunucu tarafında rol ve sahiplik kontrolü; yetkisiz isteğe 404; erişim izi; yöneticide tıbbi içerik gizli; CSV enjeksiyonu koruması; yapay zekâya giden metinde kişisel veri maskeleme; gizli anahtarlar ortam değişkeninde. Ayrıntılar: [guvenlik-notu.md](guvenlik-notu.md).
+Tuzlu PBKDF2 parola hash'i; 5 hatalı girişte 15 dk kilit; e-postaya kodla şifre sıfırlama (özeti saklanan, 15 dk, 5 deneme, tek kullanımlık kod); HttpOnly, SameSite ve Secure çerez; bütün POST'larda anti-forgery; sunucu tarafında rol ve sahiplik kontrolü; yetkisiz isteğe 404; erişim izi; yöneticide tıbbi içerik gizli; CSV enjeksiyonu koruması; yapay zekâya giden metinde kişisel veri maskeleme; gizli anahtarlar ortam değişkeninde. Ayrıntılar: [guvenlik-notu.md](guvenlik-notu.md).

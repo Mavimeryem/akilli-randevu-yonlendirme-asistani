@@ -6,6 +6,7 @@ Sürüm numaraları [Anlamsal Sürümleme](https://semver.org/lang/tr/) kurallar
 ### Eklendi
 - **Takvim bildirimi (H9 "Takvim Bildirim"):** Randevularım sayfasında "Takvime ekle"; randevu `.ics` (RFC 5545) dosyası olarak iner, telefon takvimi 1 gün ve 1 saat önce hatırlatır. 9 test.
 - **Yeni arayüz tasarımı:** petrol mavisi/turkuaz tema, sabit üst menü, karşılama alanı, ikonlu kartlar, giriş/kayıt panelleri, yumuşak durum rozetleri.
+- **Şifremi unuttum:** e-postaya 6 haneli kod (özeti saklanır, 15 dk, 5 deneme, tek kullanımlık, dakikada 1 istek); kodla yeni şifre; şifre değişince bildirim. 13 test.
 - **Final raporu:** [docs/final-rapor.md](docs/final-rapor.md).
 
 ### Değişti

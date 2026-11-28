@@ -62,3 +62,35 @@ public class KayitViewModel
     [Display(Name = "Şifre (tekrar)")]
     public string SifreTekrar { get; set; } = "";
 }
+
+public class SifremiUnuttumViewModel
+{
+    [Required(ErrorMessage = "E-posta zorunludur.")]
+    [EmailAddress(ErrorMessage = "Geçerli bir e-posta girin.")]
+    [Display(Name = "E-posta")]
+    public string Eposta { get; set; } = "";
+}
+
+public class SifreSifirlaViewModel
+{
+    [Required(ErrorMessage = "E-posta zorunludur.")]
+    [EmailAddress(ErrorMessage = "Geçerli bir e-posta girin.")]
+    [Display(Name = "E-posta")]
+    public string Eposta { get; set; } = "";
+
+    [Required(ErrorMessage = "Doğrulama kodu zorunludur.")]
+    [RegularExpression(@"^\s*\d{6}\s*$", ErrorMessage = "Kod 6 haneli bir sayıdır.")]
+    [Display(Name = "Doğrulama kodu")]
+    public string Kod { get; set; } = "";
+
+    [Required(ErrorMessage = "Yeni şifre zorunludur.")]
+    [DataType(DataType.Password)]
+    [Display(Name = "Yeni şifre")]
+    public string YeniSifre { get; set; } = "";
+
+    [Required(ErrorMessage = "Şifre tekrarı zorunludur.")]
+    [DataType(DataType.Password)]
+    [Compare(nameof(YeniSifre), ErrorMessage = "Şifreler eşleşmiyor.")]
+    [Display(Name = "Yeni şifre (tekrar)")]
+    public string YeniSifreTekrar { get; set; } = "";
+}

@@ -26,6 +26,22 @@
 
 Bilinen sınır: Sayaçlar bellekte tutulur, uygulama yeniden başlarsa sıfırlanır. Birden çok sunucuya geçildiğinde veritabanına ya da Redis'e taşınmalıdır.
 
+## 2b. Şifremi unuttum (e-postaya kod)
+Giriş sayfasındaki **Şifremi unuttum** bağlantısı → e-posta girilir → e-postaya **6 haneli kod** gelir → kod ve yeni şifre girilir.
+
+| Önlem | Neden |
+|---|---|
+| Kod `RandomNumberGenerator` ile üretilir (kriptografik rastgele) | Tahmin edilemesin |
+| Bellekte yalnızca kodun **SHA-256 özeti** tutulur (e-postayla birlikte); karşılaştırma sabit sürede (`FixedTimeEquals`) | Bellek dökümünde düz kod olmasın; zamanlama saldırısı olmasın; bir hesabın kodu başka hesapta işe yaramasın |
+| **15 dakika** geçerli, **tek kullanımlık**; yeni kod istenince eskisi geçersiz | Ele geçirilen eski kod işe yaramasın |
+| En fazla **5 hatalı deneme**, sonra kod iptal | 1.000.000 olasılıklı kod kaba kuvvetle denenemesin (5 denemede başarı şansı 1/200.000) |
+| Aynı e-posta için **dakikada 1 kod** | E-posta bombardımanı ve kod yenileyerek deneme hakkı toplama engellensin |
+| "Bu e-posta kayıtlıysa kod gönderildi" mesajı **her durumda aynı** | Hangi e-postaların kayıtlı olduğu öğrenilemesin (enumeration) |
+| Yeni şifre kayıttaki şifre kuralından geçer; şifre değişince kullanıcıya **bildirim + e-posta** gider ve giriş kilidi sıfırlanır | Habersiz şifre değişikliği fark edilsin |
+| E-posta servisi kapalıyken kod **yalnızca demo modunda** ekranda gösterilir | Demo sunumunda özellik denenebilsin; gerçek kullanımda (`DemoModu=false`) kod asla ekrana gelmez |
+
+Kod: `Business/Concrete/SifreSifirlamaService.cs`, `HesapController.SifremiUnuttum/SifreSifirla`. Testler: `SifreSifirlamaTestleri` (13 test).
+
 ## 3. Oturum yönetimi (çerez)
 | Ayar | Değer | Amaç |
 |---|---|---|
