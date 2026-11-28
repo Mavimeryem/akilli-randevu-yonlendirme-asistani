@@ -11,7 +11,7 @@ Sürüm numaraları [Anlamsal Sürümleme](https://semver.org/lang/tr/) kurallar
 
 ### Değişti
 - Yerel canlı demo verisi (`veri/`) `.gitignore` ile depo dışında tutuluyor.
-- Test sayısı 180, satır kapsamı %89,4.
+- Test sayısı 193, satır kapsamı %89,6.
 
 ## [1.0.0] – 2026-11-17 · Final sürüm
 ### Eklendi

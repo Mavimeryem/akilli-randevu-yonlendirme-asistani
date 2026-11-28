@@ -10,7 +10,7 @@
 | Ortam | GitHub Actions, `ubuntu-latest`, .NET 10, Release derlemesi |
 | Kaynak | CI çalışması [44133530766](https://github.com/Mavimeryem/akilli-randevu-yonlendirme-asistani/actions/runs/44133530766) |
 
-> **Final durum (Hafta 15, `v1.0.1`):** 180 test, 180 geçti / 0 kaldı, satır kapsamı %89,4, dal kapsamı %77,8. Hafta 13'ten sonra eklenen testler: dağıtım hazırlığı (6), hasta iptali → doktora bildirim uçtan uca akışı (1), takvim bildirimi (9). Aşağıdaki ayrıntılar Hafta 13 ölçümüdür.
+> **Final durum (Hafta 15, `v1.0.1`):** 193 test, 193 geçti / 0 kaldı, satır kapsamı %89,6, dal kapsamı %78,0. Hafta 13'ten sonra eklenen testler: dağıtım hazırlığı (6), hasta iptali → doktora bildirim uçtan uca akışı (1), takvim bildirimi (9), şifre sıfırlama (13). Aşağıdaki ayrıntılar Hafta 13 ölçümüdür.
 
 ### Proje bazında satır kapsamı
 | Proje | Satır |
