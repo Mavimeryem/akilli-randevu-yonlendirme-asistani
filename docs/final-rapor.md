@@ -31,8 +31,8 @@ Hasta belirtilerini seçer ya da yazar; sistem kural tabanlı bir motorla (iste�
 | Uygulama kodu (C#, migration hariç) | ~5.500 satır |
 | Arayüz (Razor) | ~1.800 satır |
 | Test kodu | ~2.200 satır |
-| Otomatik test | **193** (hepsi geçiyor) |
-| Satır kapsamı | **%89,6** |
+| Otomatik test | **217** (hepsi geçiyor) |
+| Satır kapsamı | **%89,7** |
 | Veritabanı tablosu / migration | 13 / 4 |
 | Controller | 11 |
 | Belge | 22 |

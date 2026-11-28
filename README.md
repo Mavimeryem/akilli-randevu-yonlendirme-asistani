@@ -73,7 +73,7 @@ Tam liste: [docs/teknik-dokumantasyon.md](docs/teknik-dokumantasyon.md#6-yapıla
 dotnet test
 ```
 
-193 test (birim, bileşen, web ve uçtan uca). Satır kapsamı %89,6. Her push'ta GitHub Actions; derleme, migration/model uyumu, testler, kapsam raporu ve Docker imajı duman testini çalıştırır. Rapor: [docs/test-raporu.md](docs/test-raporu.md).
+217 test (birim, bileşen, web ve uçtan uca). Satır kapsamı %89,7. Her push'ta GitHub Actions; derleme, migration/model uyumu, testler, kapsam raporu ve Docker imajı duman testini çalıştırır. Rapor: [docs/test-raporu.md](docs/test-raporu.md).
 
 ## Belgeler
 

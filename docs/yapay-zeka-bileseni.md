@@ -154,4 +154,4 @@ Her sayfanın **sağ alt köşesinde** sabit duran **Asistan** balonu. Kullanıc
 
 **Güvenlik ve gizlilik:** Sohbet içeriği veritabanına kaydedilmez; geçmiş yalnızca tarayıcı sekmesinde (`sessionStorage`) tutulur. Mesajlar sayfaya `textContent` ile yazılır (HTML çalıştırılmaz, XSS'e kapalı). İstek anti-forgery token'ı ile korunur. Bağlantı adreslerini model değil sunucu üretir.
 
-Kod: `Business/YapayZeka/SohbetAsistani.cs`, `SohbetController`, `Views/Shared/_SohbetAsistani.cshtml`, `wwwroot/js/sohbet.js`. Testler: `SohbetAsistaniTestleri` (25 test, sahte model istemcisiyle; gerçek API'ye gidilmez).
+Kod: `Business/YapayZeka/SohbetAsistani.cs`, `SohbetController`, `Views/Shared/_SohbetAsistani.cshtml`, `wwwroot/js/sohbet.js`. Testler: `SohbetAsistaniTestleri` (24 test, sahte model istemcisiyle; gerçek API'ye gidilmez).
