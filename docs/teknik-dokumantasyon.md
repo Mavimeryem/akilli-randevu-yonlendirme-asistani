@@ -10,7 +10,7 @@ ASP.NET Core MVC (.NET 10) web uygulaması. Katmanlar: Web → Business → Data
 | Randevu takvimi ve yönetimi | 6 | [randevu-modulu.md](randevu-modulu.md) | `RandevuService`, `SlotUretici`, `RandevuDurumKurallari` |
 | Belirti girişi ve kural tabanlı yönlendirme | 7 | [belirti-yonlendirme.md](belirti-yonlendirme.md) | `BelirtiService`, `YonlendirmeMotoru` |
 | E-posta ve takvim bildirimi, hatırlatma | 9 | [bildirim-entegrasyonu.md](bildirim-entegrasyonu.md) | `BrevoEpostaGonderici`, `EpostaKuyrugu`, `HatirlatmaServisi`, `TakvimDosyasi` |
-| Yapay zekâ ile bölüm önerisi | 10 | [yapay-zeka-bileseni.md](yapay-zeka-bileseni.md) | `BolumOneriAsistani`, `YzCiktiDogrulayici`, `ClaudeYapayZekaIstemcisi` |
+| Yapay zekâ ile bölüm önerisi, sohbet asistanı | 10, 15 | [yapay-zeka-bileseni.md](yapay-zeka-bileseni.md) | `BolumOneriAsistani`, `YzCiktiDogrulayici`, `ClaudeYapayZekaIstemcisi`, `SohbetAsistani` |
 | Hasta geçmişi | 11 | [hasta-gecmisi.md](hasta-gecmisi.md) | `HastaGecmisiService` |
 | İstatistik ve sıra panosu | 12 | [istatistik-ve-sira-panosu.md](istatistik-ve-sira-panosu.md) | `IstatistikHesaplayici`, `IstatistikService` |
 | Test | 13 | [test-raporu.md](test-raporu.md), [hata-listesi.md](hata-listesi.md) | `tests/AkilliRandevu.Tests` |
@@ -45,13 +45,14 @@ Projenin dışarıya açık bir JSON API'si yok; tüm işlevler sunucu tarafınd
 | GET | `/Yonetim/Randevular`, `/Yonetim/Kullanicilar`, `/Yonetim/EpostaGonderimleri` | Yönetici | Yönetim ekranları |
 | POST | `/Yonetim/TestEpostasi` | Yönetici | E-posta API'sini dener |
 | GET/POST | `/Bildirim`, `/Bildirim/OkunduYap` | giriş yapmış | Uygulama içi bildirimler |
+| POST (JSON) | `/Sohbet/Mesaj` | herkes (hız sınırlı) | Sohbet asistanı: `{gecmis, soru}` → `{metin, acil, baglantiAdi, baglantiAdresi, yapayZeka}` |
 
 Yetkisiz isteklerin sonucu: giriş yapılmamışsa `302 → /Hesap/Giris`, rol yetmiyorsa `302 → /Hesap/ErisimEngellendi`, başkasına ait bir kayıt istenirse `404`.
 
 ## 4. Dış servisler
 | Servis | Kullanım | Ayar | Servise ulaşılamazsa |
 |---|---|---|---|
-| **Claude API** (Anthropic, resmi C# SDK, `claude-opus-5-5`) | Belirti metninden bölüm önerisi | `ANTHROPIC_API_KEY`, `YapayZeka:*` | Kural tabanlı öneri geçerli kalır; hata kaydedilir |
+| **Claude API** (Anthropic, resmi C# SDK, `claude-opus-5-5`) | Belirti metninden bölüm önerisi; sohbet asistanı | `ANTHROPIC_API_KEY`, `YapayZeka:*` | Kural tabanlı öneri geçerli kalır; hata kaydedilir |
 | **Brevo** (REST `POST /v3/smtp/email`) | E-posta bildirimleri | `Eposta__ApiAnahtari`, `Eposta__GondericiAdres` | Uygulama içi bildirim gösterilir, e-posta tekrar denenir |
 
 ## 5. Arka plan işleri

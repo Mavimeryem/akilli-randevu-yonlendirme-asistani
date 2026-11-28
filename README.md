@@ -18,6 +18,8 @@ Hasta belirtilerini girer, sistem uygun polikliniği önerir (kural tabanlı + i
 | **Doktor** | Günlük slot takvimi · randevu onaylama, tamamlama, gelmedi işaretleme · muayene notu · yalnızca kendi hastalarının geçmişi · sıra panosu |
 | **Yönetici** | Tüm randevular ve kullanıcılar · istatistikler (yoğunluk, doluluk, iptal/gelmeme, bekleme) ve CSV dışa aktarma · e-posta gönderim kayıtları · hasta geçmişi erişim izleri |
 
+Her sayfanın sağ alt köşesinde **sohbet asistanı** var: siteyle ilgili soruları cevaplar ve ilgili sayfaya yönlendirir (tanı koymaz; acil durumda 112 der).
+
 Arka planda: randevudan 24 saat önce hatırlatma, randevu olaylarında uygulama içi bildirim ve (anahtar verilirse) e-posta. Hasta randevusunu **Takvime ekle** ile telefon takvimine ekleyebilir; takvim 1 gün ve 1 saat önce hatırlatır.
 
 ## Teknolojiler

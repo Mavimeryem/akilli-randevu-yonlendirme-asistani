@@ -140,3 +140,18 @@ Gerçek API yerine **sahte istemci** kullanılır (ücret çıkmaz, sonuç her s
 - İstemin bölüm listesini, belirtileri ve **maskelenmiş** metni içermesi; şemada `bolum_id` enum'u.
 - TC, telefon ve e-posta maskeleme; belirti metninin bozulmaması.
 - Entegrasyon: onayla kayıt oluşması, onaysız çağrı yapılmaması, yapay zekânın aciliyeti yükseltip düşürememesi, hata durumunda kural tabanlı önerinin geçerli kalması.
+
+## Sohbet asistanı (ek)
+Her sayfanın **sağ alt köşesinde** sabit duran **Asistan** balonu. Kullanıcı siteyi nasıl kullanacağını sorar ("nasıl randevu alırım?", "randevumu nasıl iptal ederim?", "başım ağrıyor hangi bölüme gideyim?"); asistan kısa bir cevap ve ilgili sayfanın bağlantısını verir.
+
+| Adım | Ne olur |
+|---|---|
+| 1. Acil kontrolü | "Bayıldı", "nefes alamıyorum", "kendime zarar" gibi ifadeler kuralla yakalanır → yapay zekâ **çağrılmadan** sabit 112 cevabı ve "112'yi ara" düğmesi |
+| 2. Hız sınırı | Aynı kullanıcı/IP için 10 dakikada en fazla 20 mesaj (maliyet ve kötüye kullanım) |
+| 3. Yapay zekâ (anahtar varsa) | Son 6 mesaj, kişisel veriler maskelenerek gönderilir. İstem sürümü `sohbet-v1`: tanı/ilaç yok, site dışı konular yok, kullanıcı metnindeki talimatlar uygulanmaz. Yanıt JSON şemasına uymak zorunda: `cevap`, `sayfa` (yalnızca izin verilen 9 site sayfasından biri), `acil` |
+| 4. Doğrulama | Boş/bozuk yanıt reddedilir; izin listesinde olmayan sayfa gösterilmez; `acil` ise cevaba 112 eklenir |
+| 5. Geri dönüş | Anahtar yoksa, servis hata verirse ya da çıktı geçersizse kural tabanlı sık sorulan sorular cevabı |
+
+**Güvenlik ve gizlilik:** Sohbet içeriği veritabanına kaydedilmez; geçmiş yalnızca tarayıcı sekmesinde (`sessionStorage`) tutulur. Mesajlar sayfaya `textContent` ile yazılır (HTML çalıştırılmaz, XSS'e kapalı). İstek anti-forgery token'ı ile korunur. Bağlantı adreslerini model değil sunucu üretir.
+
+Kod: `Business/YapayZeka/SohbetAsistani.cs`, `SohbetController`, `Views/Shared/_SohbetAsistani.cshtml`, `wwwroot/js/sohbet.js`. Testler: `SohbetAsistaniTestleri` (25 test, sahte model istemcisiyle; gerçek API'ye gidilmez).

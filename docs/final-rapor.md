@@ -3,7 +3,7 @@
 **Proje:** P06 – Akıllı Randevu ve Poliklinik Yönlendirme Asistanı
 **Ders:** Bilgisayar Uygulamaları I – Bingöl Üniversitesi
 **Öğrenci:** Meryem MAVİ (251161042)
-**Sürüm:** `v1.0.1` · **Depo:** https://github.com/Mavimeryem/akilli-randevu-yonlendirme-asistani
+**Sürüm:** `v1.1.0` · **Depo:** https://github.com/Mavimeryem/akilli-randevu-yonlendirme-asistani
 
 ## 1. Özet
 Hasta belirtilerini seçer ya da yazar; sistem kural tabanlı bir motorla (isteğe bağlı olarak yapay zekâ ile) uygun polikliniği ve aciliyeti önerir. Hasta boş bir saate randevu alır; doktor randevuyu yönetir ve muayene notu yazar; yönetici istatistikleri izler. Bildirimler uygulama içinde, e-postayla ve telefon takvimi üzerinden verilir. Uygulama Docker imajı olarak dağıtıma hazırdır ve her değişiklik otomatik testlerden geçer.
@@ -18,7 +18,7 @@ Hasta belirtilerini seçer ya da yazar; sistem kural tabanlı bir motorla (iste�
 | 7 | Belirti ve yönlendirme | Ağırlıklı puanla bölüm önerisi, acil kuralları | [belirti-yonlendirme.md](belirti-yonlendirme.md) |
 | 8 | Ara sürüm | Entegrasyon, demo, `v0.8.0` | [ilerleme-raporu.md](ilerleme-raporu.md), [demo-senaryosu.md](demo-senaryosu.md) |
 | 9 | Harici API: bildirim | Brevo e-posta (tekrar deneme, hız sınırı, zaman aşımı), hatırlatma, takvim (.ics) | [bildirim-entegrasyonu.md](bildirim-entegrasyonu.md) |
-| 10 | Yapay zekâ | Claude ile bölüm önerisi, gerekçe, güven, çıktı doğrulama, maskeleme | [yapay-zeka-bileseni.md](yapay-zeka-bileseni.md) |
+| 10 | Yapay zekâ | Claude ile bölüm önerisi, gerekçe, güven, çıktı doğrulama, maskeleme; (H15) sağ altta sohbet asistanı | [yapay-zeka-bileseni.md](yapay-zeka-bileseni.md) |
 | 11 | Hasta geçmişi | Zaman çizelgesi, filtreler, rol/ilişki tabanlı erişim, erişim izi | [hasta-gecmisi.md](hasta-gecmisi.md) |
 | 12 | İstatistik ve sıra panosu | Yoğunluk, doluluk, iptal/gelmeme, ısı haritası, CSV, maskeli pano | [istatistik-ve-sira-panosu.md](istatistik-ve-sira-panosu.md) |
 | 13 | Test ve hata ayıklama | Birim, sınır, entegrasyon, uçtan uca testler; hata listesi | [test-raporu.md](test-raporu.md), [hata-listesi.md](hata-listesi.md) |

@@ -23,6 +23,7 @@ Final sürümde her gereksinimin nerede ve nasıl doğrulandığı. "Otomatik" s
 | Takvim bildirimi | `.ics` saatleri UTC, 1 gün + 1 saat önce alarm, iptalde `CANCELLED`, başkasının randevusu 404 | `TakvimDosyasiTestleri`, `TakvimeEkleWebTestleri` | Otomatik |
 | E-posta (gerçek) | Yönetim → E-posta gönderimleri → **Test e-postası** | Gelen kutusu | Elle (anahtar girildiyse) |
 | Yapay zekâ | Şema dışı yanıt, bilinmeyen bölüm, ret, hata, maskeleme, acil yükseltme | `YapayZeka/*` testleri | Otomatik (sahte istemci) |
+| Sohbet asistanı | Acil ifadede yapay zekâsız 112, izinli sayfa bağlantısı, geçersiz çıktı/hatada kural tabanlı cevap, maskeleme, hız sınırı, anti-forgery, balon her sayfada | `SohbetAsistaniTestleri`, `SohbetWebTestleri` | Otomatik |
 | Yapay zekâ (gerçek) | Onay kutusu işaretli serbest metinle belirti girişi | Sonuç sayfasında YZ kutusu | Elle (anahtar girildiyse) |
 | Hasta geçmişi | Başkasının geçmişi 404, ilişkisiz doktor 404, yöneticide tıbbi içerik gizli, erişim izi | `Gecmis/*` testleri, `SayfaTestleri` | Otomatik |
 | İstatistik | Oranlar, sıfıra bölme, kapasite, CSV formül koruması | `Istatistik/*` testleri | Otomatik |

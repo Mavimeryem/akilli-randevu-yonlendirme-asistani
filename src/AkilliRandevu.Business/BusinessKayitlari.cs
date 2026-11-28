@@ -53,6 +53,7 @@ public static class BusinessKayitlari
         // Yapay zekâ: belirti metninden bölüm önerisi (Claude). İstemci tekil: SDK istemcisi yeniden kullanılır.
         services.AddSingleton<IYapayZekaIstemcisi, ClaudeYapayZekaIstemcisi>();
         services.AddSingleton<IBolumOneriAsistani, BolumOneriAsistani>();
+        services.AddScoped<ISohbetAsistani, SohbetAsistani>();
         return services;
     }
 

@@ -1,0 +1,38 @@
+@* Sohbet asistanı balonu: her sayfanın sağ altında. Mesajlar JS ile textContent olarak eklenir (HTML çalıştırılmaz). *@
+<div class="ar-sohbet" id="arSohbet" data-adres="@Url.Action("Mesaj", "Sohbet")">
+    @Html.AntiForgeryToken()
+    <section class="ar-sohbet-panel card" id="arSohbetPanel" role="dialog" aria-modal="false" aria-labelledby="arSohbetBaslik" hidden>
+        <header class="ar-sohbet-baslik">
+            <span class="ar-logo" style="width:2rem;height:2rem"><partial name="_Ikon" model="@("arti")" /></span>
+            <div class="flex-grow-1">
+                <div id="arSohbetBaslik" class="fw-bold">Asistan</div>
+                <div class="small opacity-75">Randevu ve site kullanımı hakkında sorun</div>
+            </div>
+            <button type="button" class="btn-close btn-close-white" id="arSohbetKapat" aria-label="Sohbeti kapat"></button>
+        </header>
+
+        <div class="ar-sohbet-mesajlar" id="arSohbetMesajlar" aria-live="polite" aria-relevant="additions">
+            <div class="ar-mesaj asistan">Merhaba! Randevu alma, iptal, hangi bölüme gideceğiniz, bildirimler ya da şifre işlemleri hakkında yardımcı olabilirim.</div>
+        </div>
+
+        <div class="ar-sohbet-oneriler" id="arSohbetOneriler">
+            <button type="button" class="ar-oneri">Nasıl randevu alırım?</button>
+            <button type="button" class="ar-oneri">Randevumu nasıl iptal ederim?</button>
+            <button type="button" class="ar-oneri">Hangi bölüme gitmeliyim?</button>
+            <button type="button" class="ar-oneri">Şifremi unuttum</button>
+        </div>
+
+        <form class="ar-sohbet-form" id="arSohbetForm" autocomplete="off">
+            <label for="arSohbetGirdi" class="visually-hidden">Mesajınız</label>
+            <input id="arSohbetGirdi" class="form-control" maxlength="500" placeholder="Sorunuzu yazın…" />
+            <button type="submit" class="btn btn-primary" aria-label="Gönder"><partial name="_Ikon" model="@("ok")" /></button>
+        </form>
+        <div class="ar-sohbet-not">Asistan tanı koymaz. Acil durumda <strong>112</strong>'yi arayın. Kişisel bilgilerinizi (TC, telefon) yazmayın.</div>
+    </section>
+
+    <button type="button" class="ar-sohbet-dugme" id="arSohbetDugme" aria-controls="arSohbetPanel" aria-expanded="false">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
+        <span>Asistan</span>
+    </button>
+</div>

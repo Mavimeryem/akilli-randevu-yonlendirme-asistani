@@ -608,3 +608,184 @@ a.card:hover .ar-kart-ok {
     transition: none !important;
   }
 }
+
+/* ---------- Sohbet asistanı ---------- */
+.ar-sohbet {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 1050;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: .75rem;
+}
+
+.ar-sohbet-dugme {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  border: 0;
+  border-radius: 999px;
+  padding: .8rem 1.15rem;
+  font-weight: 650;
+  color: #fff;
+  background: linear-gradient(135deg, var(--ar-ana), var(--ar-vurgu));
+  box-shadow: 0 10px 24px rgba(14, 116, 144, .35);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.ar-sohbet-dugme:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(14, 116, 144, .42);
+}
+
+.ar-sohbet.acik .ar-sohbet-dugme span {
+  display: none;
+}
+
+.ar-sohbet-panel {
+  width: min(24rem, calc(100vw - 2rem));
+  height: min(34rem, calc(100vh - 7rem));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  box-shadow: 0 24px 60px rgba(15, 42, 58, .25);
+}
+
+.ar-sohbet-panel[hidden] {
+  display: none;
+}
+
+.ar-sohbet-baslik {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .9rem 1rem;
+  color: #fff;
+  background: linear-gradient(135deg, #0b5f78, var(--ar-ana) 60%, #0f9f94);
+}
+
+.ar-sohbet-baslik .ar-logo {
+  background: rgba(255, 255, 255, .18);
+  box-shadow: none;
+}
+
+.ar-sohbet-mesajlar {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+  background: var(--ar-zemin);
+}
+
+.ar-mesaj {
+  max-width: 85%;
+  padding: .6rem .85rem;
+  border-radius: 1rem;
+  font-size: .92rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.ar-mesaj.asistan {
+  align-self: flex-start;
+  background: #fff;
+  border: 1px solid var(--ar-cizgi);
+  border-bottom-left-radius: .35rem;
+}
+
+.ar-mesaj.kullanici {
+  align-self: flex-end;
+  color: #fff;
+  background: var(--ar-ana);
+  border-bottom-right-radius: .35rem;
+}
+
+.ar-mesaj.acil {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #7f1d1d;
+}
+
+.ar-mesaj.yaziyor {
+  color: var(--ar-ikincil);
+  font-style: italic;
+}
+
+.ar-mesaj-baglanti {
+  display: inline-block;
+  margin-top: .35rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.ar-sohbet-oneriler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  padding: .6rem 1rem 0;
+  background: var(--ar-zemin);
+}
+
+.ar-sohbet-oneriler[hidden] {
+  display: none;
+}
+
+.ar-oneri {
+  border: 1px solid var(--bs-primary-border-subtle);
+  background: #fff;
+  color: var(--ar-ana-en-koyu);
+  border-radius: 999px;
+  padding: .3rem .75rem;
+  font-size: .8rem;
+  font-weight: 550;
+}
+
+.ar-oneri:hover {
+  background: var(--bs-primary-bg-subtle);
+}
+
+.ar-sohbet-form {
+  display: flex;
+  gap: .5rem;
+  padding: .75rem 1rem;
+  border-top: 1px solid var(--ar-cizgi);
+  background: #fff;
+}
+
+.ar-sohbet-form .btn {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 2.6rem;
+  padding: 0;
+}
+
+.ar-sohbet-not {
+  padding: 0 1rem .7rem;
+  font-size: .72rem;
+  color: var(--ar-ikincil);
+  background: #fff;
+}
+
+@media (max-width: 575.98px) {
+  .ar-sohbet {
+    right: .75rem;
+    bottom: .75rem;
+  }
+
+  .ar-sohbet-dugme span {
+    display: none;
+  }
+}
+
+@media print {
+  .ar-sohbet {
+    display: none;
+  }
+}

@@ -2,6 +2,10 @@
 
 Sürüm numaraları [Anlamsal Sürümleme](https://semver.org/lang/tr/) kurallarına uyar.
 
+## [1.1.0] – 2026-11-28 · Sohbet asistanı
+### Eklendi
+- **Sohbet asistanı:** her sayfanın sağ alt köşesinde "Asistan" balonu; site kullanımıyla ilgili soruları cevaplar, ilgili sayfaya bağlantı verir. Acil ifadelerde yapay zekâ çağrılmadan 112 uyarısı; yapay zekâ yoksa ya da hata verirse kural tabanlı cevap; kişisel veri maskeleme; izinli sayfa listesi; 10 dakikada 20 mesaj sınırı; sohbet sunucuda saklanmaz. 25 test.
+
 ## [1.0.1] – 2026-11-28 · Teslim öncesi tamamlama
 ### Eklendi
 - **Takvim bildirimi (H9 "Takvim Bildirim"):** Randevularım sayfasında "Takvime ekle"; randevu `.ics` (RFC 5545) dosyası olarak iner, telefon takvimi 1 gün ve 1 saat önce hatırlatır. 9 test.
