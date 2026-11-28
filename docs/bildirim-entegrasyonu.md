@@ -43,6 +43,14 @@ Migration: `Migrations/20261117120000_Hafta9Bildirim.cs`
 - Bildirim oluşturma ile `HatirlatmaTarihi` işaretleme **aynı transaction** içinde yapılır. Bu yüzden servis kaç kez çalışırsa çalışsın aynı randevuya ikinci hatırlatma gitmez.
 - İptal edilen randevular hatırlatılmaz.
 
+## Takvim bildirimi (.ics)
+Hasta **Randevularım** sayfasındaki **Takvime ekle** butonuyla randevuyu iCalendar dosyası (`randevu-{id}.ics`, RFC 5545) olarak indirir. Dosya açılınca randevu telefonun ya da bilgisayarın takvimine (Google, Apple, Outlook) eklenir. Takvim uygulaması **1 gün** ve **1 saat** önce kendi bildirimini gösterir (`VALARM`).
+- Dış servis ya da anahtar gerektirmez; e-posta kapalıyken de hatırlatma alınabilir.
+- Saatler poliklinik saatinden (Europe/Istanbul) UTC'ye çevrilerek yazılır (`DTSTART:...Z`), böylece telefonun saat dilimi ne olursa olsun doğru saat görünür.
+- Beklemedeki randevu `TENTATIVE`, onaylı randevu `CONFIRMED` olarak işaretlenir. İptal edilmiş randevunun dosyası `CANCELLED` olur ve alarm içermez.
+- Yalnızca hastanın kendi randevusu indirilebilir; başkasınınki istenirse 404 döner.
+- Kod: `Business/Bildirimler/TakvimDosyasi.cs`, `HastaController.TakvimeEkle`. Testler: `TakvimDosyasiTestleri`.
+
 ## API çağrısı ve yanıt ayrıştırma
 ```
 POST https://api.brevo.com/v3/smtp/email

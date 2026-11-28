@@ -491,3 +491,6 @@ $RECYCLE.BIN/
 TestSonuclari/
 coverage*/
 
+
+# Yerel canlı demo verisi: veritabanı ve oturum anahtarları (depoya eklenmez)
+veri/

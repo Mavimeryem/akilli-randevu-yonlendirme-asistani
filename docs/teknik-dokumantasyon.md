@@ -9,7 +9,7 @@ ASP.NET Core MVC (.NET 10) web uygulaması. Katmanlar: Web → Business → Data
 | Kimlik doğrulama ve roller | 5 | [guvenlik-notu.md](guvenlik-notu.md) | `KullaniciService`, `Pbkdf2SifreHasher`, `BellekGirisDenemeTakipcisi`, `HesapController` |
 | Randevu takvimi ve yönetimi | 6 | [randevu-modulu.md](randevu-modulu.md) | `RandevuService`, `SlotUretici`, `RandevuDurumKurallari` |
 | Belirti girişi ve kural tabanlı yönlendirme | 7 | [belirti-yonlendirme.md](belirti-yonlendirme.md) | `BelirtiService`, `YonlendirmeMotoru` |
-| E-posta bildirimi ve hatırlatma | 9 | [bildirim-entegrasyonu.md](bildirim-entegrasyonu.md) | `BrevoEpostaGonderici`, `EpostaKuyrugu`, `HatirlatmaServisi` |
+| E-posta ve takvim bildirimi, hatırlatma | 9 | [bildirim-entegrasyonu.md](bildirim-entegrasyonu.md) | `BrevoEpostaGonderici`, `EpostaKuyrugu`, `HatirlatmaServisi`, `TakvimDosyasi` |
 | Yapay zekâ ile bölüm önerisi | 10 | [yapay-zeka-bileseni.md](yapay-zeka-bileseni.md) | `BolumOneriAsistani`, `YzCiktiDogrulayici`, `ClaudeYapayZekaIstemcisi` |
 | Hasta geçmişi | 11 | [hasta-gecmisi.md](hasta-gecmisi.md) | `HastaGecmisiService` |
 | İstatistik ve sıra panosu | 12 | [istatistik-ve-sira-panosu.md](istatistik-ve-sira-panosu.md) | `IstatistikHesaplayici`, `IstatistikService` |
@@ -31,6 +31,7 @@ Projenin dışarıya açık bir JSON API'si yok; tüm işlevler sunucu tarafınd
 | GET/POST | `/Randevu/Al` | Hasta | Bölüm → doktor → gün → boş saat; randevu talebi |
 | POST | `/Randevu/DurumDegistir` | giriş yapmış (kurala göre) | Onay, iptal, tamamlandı, gelmedi |
 | GET | `/Hasta/Randevularim` | Hasta | Randevular, iptal |
+| GET | `/Hasta/TakvimeEkle/{id}` | Hasta (sahibi) | Randevuyu takvime eklemek için `.ics` dosyası |
 | GET | `/Gecmis?hastaId=&baslangic=&bitis=&tur=&durum=&bolumId=&sayfa=` | Hasta (kendi), Doktor (ilişkili), Yönetici | Hasta geçmişi |
 | GET | `/Gecmis/Hastalarim` | Doktor | Randevusu olan hastalar |
 | POST | `/Gecmis/DoktorNotu` | Doktor (randevunun sahibi) | Muayene notu |

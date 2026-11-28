@@ -1,4 +1,5 @@
 @model List<RandevuSatiri>
+@using AkilliRandevu.Entities.Enums
 @{
     ViewData["Title"] = "Randevularım";
 }
@@ -34,11 +35,21 @@ else
                         <td>@r.Doktor.Bolum.Ad</td>
                         <td>@r.Doktor.Unvan @r.Doktor.Kullanici.Ad @r.Doktor.Kullanici.Soyad</td>
                         <td><partial name="_RandevuDurumu" model="r.Durum" /></td>
-                        <td class="text-end"><partial name="_RandevuIslemleri" model="s" /></td>
+                        <td class="text-end">
+                            @if (r.Durum is RandevuDurumu.Beklemede or RandevuDurumu.Onaylandi)
+                            {
+                                <a class="btn btn-sm btn-outline-secondary mb-1" asp-action="TakvimeEkle" asp-route-id="@r.Id"
+                                   title="Randevuyu telefon ya da bilgisayar takviminize ekler; takvim 1 gün ve 1 saat önce hatırlatır">Takvime ekle</a>
+                            }
+                            <partial name="_RandevuIslemleri" model="s" />
+                        </td>
                     </tr>
                 }
             </tbody>
         </table>
     </div>
-    <p class="form-text">Randevunuzu en geç başlangıçtan 2 saat öncesine kadar iptal edebilirsiniz.</p>
+    <p class="form-text">
+        Randevunuzu en geç başlangıçtan 2 saat öncesine kadar iptal edebilirsiniz.
+        <strong>Takvime ekle</strong> ile indirilen dosyayı açtığınızda randevu telefonunuzun takvimine eklenir ve takviminiz size hatırlatır.
+    </p>
 }

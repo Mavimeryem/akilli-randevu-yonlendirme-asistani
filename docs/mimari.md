@@ -61,7 +61,7 @@ Web katmanı veritabanına doğrudan erişmez; her şey iş katmanı üzerinden 
 | `Concrete/` | 5–7 | `KullaniciService`, `RandevuService`, `BelirtiService`, `Pbkdf2SifreHasher`, `PoliklinikSaati` |
 | `Takvim/` | 6 | `TakvimAyarlari`, `SlotUretici`, `RandevuDurumKurallari` |
 | `Yonlendirme/` | 7 | `YonlendirmeMotoru` (kural tabanlı bölüm önerisi ve aciliyet) |
-| `Bildirimler/` | 9 | `BrevoEpostaGonderici`, `EpostaKuyrugu`, `HatirlatmaServisi`, `BildirimArkaPlanServisi` |
+| `Bildirimler/` | 9 | `BrevoEpostaGonderici`, `EpostaKuyrugu`, `HatirlatmaServisi`, `BildirimArkaPlanServisi`, `TakvimDosyasi` |
 | `YapayZeka/` | 10 | `ClaudeYapayZekaIstemcisi`, `BolumOneriAsistani`, `YzCiktiDogrulayici`, `KisiselVeriMaskeleyici` |
 | `Gecmis/` | 11 | `HastaGecmisiService` |
 | `Istatistik/` | 12 | `IstatistikHesaplayici`, `IstatistikService`, `CsvYazici` |

@@ -19,6 +19,7 @@ Final sürümde her gereksinimin nerede ve nasıl doğrulandığı. "Otomatik" s
 | Randevu | Slot sınırları (09:00, öğle arası, 17:00), geçmiş saat, durum geçişleri | `SinirDurumlariTestleri`, `KritikKurallarTestleri` | Otomatik |
 | Yönlendirme | Puan hesabı, eşitlik, boş giriş | `KritikKurallarTestleri` | Otomatik |
 | E-posta | Başarılı gönderim, 401, 429 + Retry-After, 5xx, zaman aşımı, anahtar yok | `BrevoEpostaGondericiTestleri`, `HatirlatmaVeKuyrukTestleri` | Otomatik (sahte HTTP) |
+| Takvim bildirimi | `.ics` saatleri UTC, 1 gün + 1 saat önce alarm, iptalde `CANCELLED`, başkasının randevusu 404 | `TakvimDosyasiTestleri`, `TakvimeEkleWebTestleri` | Otomatik |
 | E-posta (gerçek) | Yönetim → E-posta gönderimleri → **Test e-postası** | Gelen kutusu | Elle (anahtar girildiyse) |
 | Yapay zekâ | Şema dışı yanıt, bilinmeyen bölüm, ret, hata, maskeleme, acil yükseltme | `YapayZeka/*` testleri | Otomatik (sahte istemci) |
 | Yapay zekâ (gerçek) | Onay kutusu işaretli serbest metinle belirti girişi | Sonuç sayfasında YZ kutusu | Elle (anahtar girildiyse) |
