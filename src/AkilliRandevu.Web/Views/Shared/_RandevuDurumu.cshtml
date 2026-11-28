@@ -1,4 +1,4 @@
-@using AkilliRandevu.Entities.Enums
+﻿@using AkilliRandevu.Entities.Enums
 @model RandevuDurumu
 @{
     var (metin, renk) = Model switch
@@ -11,4 +11,4 @@
         _ => (Model.ToString(), "secondary")
     };
 }
-<span class="badge text-bg-@renk">@metin</span>
+<span class="badge bg-@renk-subtle text-@renk-emphasis border border-@renk-subtle">@metin</span>

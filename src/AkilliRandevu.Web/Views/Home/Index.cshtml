@@ -1,64 +1,142 @@
+@inject AkilliRandevu.Business.Abstract.ISaat Saat
 @{
     ViewData["Title"] = "Ana sayfa";
+    var girisli = User.Identity?.IsAuthenticated == true;
 
-    // Role göre hızlı erişim kartları: (başlık, açıklama, controller, action, ana işlem mi)
-    var kartlar = new List<(string Baslik, string Aciklama, string Controller, string Action, bool Ana)>();
+    // Role göre hızlı erişim kartları: (başlık, açıklama, controller, action, ikon, ana işlem mi)
+    var kartlar = new List<(string Baslik, string Aciklama, string Controller, string Action, string Ikon, bool Ana)>();
+    var rol = "";
     if (User.IsInRole(Roller.Hasta))
     {
-        kartlar.Add(("Belirtilerimi gir", "Şikâyetinizi seçin; size uygun polikliniği önerelim.", "Belirti", "Giris", true));
-        kartlar.Add(("Randevu al", "Bölüm ve doktor seçip boş bir saate randevu alın.", "Randevu", "Al", false));
-        kartlar.Add(("Randevularım", "Yaklaşan randevularınızı görün, gerekirse iptal edin.", "Hasta", "Randevularim", false));
-        kartlar.Add(("Geçmişim", "Randevu ve belirti geçmişiniz, kimlerin görüntülediği.", "Gecmis", "Index", false));
+        rol = "Hasta";
+        kartlar.Add(("Belirtilerimi gir", "Şikâyetinizi seçin; size uygun polikliniği önerelim.", "Belirti", "Giris", "belirti", true));
+        kartlar.Add(("Randevu al", "Bölüm ve doktor seçip boş bir saate randevu alın.", "Randevu", "Al", "takvim", false));
+        kartlar.Add(("Randevularım", "Yaklaşan randevularınız; iptal edin ya da takviminize ekleyin.", "Hasta", "Randevularim", "liste", false));
+        kartlar.Add(("Geçmişim", "Randevu ve belirti geçmişiniz, kimlerin görüntülediği.", "Gecmis", "Index", "saat", false));
     }
     if (User.IsInRole(Roller.Doktor))
     {
-        kartlar.Add(("Takvimim", "Bugünkü randevularınız; onaylayın, sonuç ve not girin.", "Doktor", "Takvim", true));
-        kartlar.Add(("Hastalarım", "Randevunuz olan hastaların geçmişi.", "Gecmis", "Hastalarim", false));
-        kartlar.Add(("Sıra panosu", "Bugünkü sıra ve bekleme durumu.", "SiraPanosu", "Index", false));
+        rol = "Doktor";
+        kartlar.Add(("Takvimim", "Bugünkü randevularınız; onaylayın, sonuç ve not girin.", "Doktor", "Takvim", "takvim", true));
+        kartlar.Add(("Hastalarım", "Randevunuz olan hastaların geçmişi.", "Gecmis", "Hastalarim", "kullanici", false));
+        kartlar.Add(("Sıra panosu", "Bugünkü sıra ve bekleme durumu.", "SiraPanosu", "Index", "ekran", false));
     }
     if (User.IsInRole(Roller.Yonetici))
     {
-        kartlar.Add(("İstatistik", "Doluluk, iptal ve gelmeme oranları, yoğun saatler.", "Istatistik", "Index", true));
-        kartlar.Add(("Randevular", "Günün tüm randevuları, bölüme göre.", "Yonetim", "Randevular", false));
-        kartlar.Add(("Sıra panosu", "Bugünkü sıra ve bekleme durumu.", "SiraPanosu", "Index", false));
-        kartlar.Add(("Kullanıcılar", "Hasta, doktor ve yönetici hesapları.", "Yonetim", "Kullanicilar", false));
+        rol = "Yönetici";
+        kartlar.Add(("İstatistik", "Doluluk, iptal ve gelmeme oranları, yoğun saatler.", "Istatistik", "Index", "grafik", true));
+        kartlar.Add(("Randevular", "Günün tüm randevuları, bölüme göre.", "Yonetim", "Randevular", "takvim", false));
+        kartlar.Add(("Sıra panosu", "Bugünkü sıra ve bekleme durumu.", "SiraPanosu", "Index", "ekran", false));
+        kartlar.Add(("Kullanıcılar", "Hasta, doktor ve yönetici hesapları.", "Yonetim", "Kullanicilar", "kullanicilar", false));
     }
+
+    var simdi = Saat.Simdi;
+    var selam = simdi.Hour switch { < 12 => "Günaydın", < 18 => "İyi günler", _ => "İyi akşamlar" };
+    var tr = System.Globalization.CultureInfo.GetCultureInfo("tr-TR");
 }
 
-<div class="text-center py-4">
-    <h1 class="display-6">Akıllı Randevu ve Poliklinik Yönlendirme Asistanı</h1>
-    <p class="lead">Belirtilerinizi girin, doğru polikliniğe yönlendirilin, randevunuzu alın.</p>
+@if (!girisli)
+{
+    <section class="ar-hero mb-5">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+                <span class="ar-hero-etiket mb-3"><partial name="_Ikon" model="@("kalkan")" /> Belirtiden randevuya tek adımda</span>
+                <h1 class="display-5 mb-3">Doğru polikliniğe,<br />doğru zamanda.</h1>
+                <p class="lead mb-4">Belirtilerinizi girin; size uygun bölümü gerekçesiyle önerelim, boş bir saate randevunuzu hemen alın.</p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a class="btn btn-light btn-lg px-4" asp-controller="Hesap" asp-action="Giris">Giriş yap</a>
+                    <a class="btn btn-outline-light btn-lg px-4" asp-controller="Hesap" asp-action="Kayit">Kayıt ol</a>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="ar-hero-kart">
+                    <div class="small fw-semibold mb-2 opacity-75">Örnek değerlendirme</div>
+                    <div class="ar-satir"><partial name="_Ikon" model="@("belirti")" /> Göğüs ağrısı 6/10 · Çarpıntı 6/10</div>
+                    <div class="ar-satir"><partial name="_Ikon" model="@("yildiz")" /> Önerilen: <strong>Kardiyoloji</strong> · %64</div>
+                    <div class="ar-satir"><partial name="_Ikon" model="@("takvim")" /> İlk boş saat: yarın 09:20</div>
+                    <div class="ar-satir"><partial name="_Ikon" model="@("zil")" /> Onay ve hatırlatma bildirimi</div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-    @if (User.Identity?.IsAuthenticated != true)
+    <h2 class="h4 text-center mb-4">Nasıl çalışır?</h2>
+    <div class="row row-cols-1 row-cols-md-3 g-4 mb-5">
+        <div class="col">
+            <div class="card h-100"><div class="card-body p-4">
+                <span class="ar-ikon-kutu mb-3"><partial name="_Ikon" model="@("belirti")" /></span>
+                <div class="ar-adim-no">Adım 1</div>
+                <h3 class="h5 mt-1">Belirtilerinizi girin</h3>
+                <p class="small text-muted mb-0">Listeden seçin, şiddetini belirtin, isterseniz kendi cümlelerinizle yazın.</p>
+            </div></div>
+        </div>
+        <div class="col">
+            <div class="card h-100"><div class="card-body p-4">
+                <span class="ar-ikon-kutu mb-3"><partial name="_Ikon" model="@("yildiz")" /></span>
+                <div class="ar-adim-no">Adım 2</div>
+                <h3 class="h5 mt-1">Bölüm önerisi alın</h3>
+                <p class="small text-muted mb-0">Kurallara (ve onay verirseniz yapay zekâya) göre uygun poliklinik, gerekçesiyle. Acil durumlar ayrıca uyarılır.</p>
+            </div></div>
+        </div>
+        <div class="col">
+            <div class="card h-100"><div class="card-body p-4">
+                <span class="ar-ikon-kutu mb-3"><partial name="_Ikon" model="@("takvim")" /></span>
+                <div class="ar-adim-no">Adım 3</div>
+                <h3 class="h5 mt-1">Randevunuzu alın</h3>
+                <p class="small text-muted mb-0">Boş saati seçin; onay ve hatırlatma bildirimleri size gelsin, randevuyu takviminize ekleyin.</p>
+            </div></div>
+        </div>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-3 g-3">
+        <div class="col d-flex gap-3 align-items-start">
+            <span class="ar-ikon-kutu"><partial name="_Ikon" model="@("kalkan")" /></span>
+            <div><div class="fw-semibold">Gizliliğiniz önemli</div><div class="small text-muted">KVKK'ya uygun erişim kuralları; kim baktıysa kaydı tutulur.</div></div>
+        </div>
+        <div class="col d-flex gap-3 align-items-start">
+            <span class="ar-ikon-kutu"><partial name="_Ikon" model="@("zil")" /></span>
+            <div><div class="fw-semibold">Unutmazsınız</div><div class="small text-muted">Randevudan önce uygulama içi, e-posta ve takvim hatırlatması.</div></div>
+        </div>
+        <div class="col d-flex gap-3 align-items-start">
+            <span class="ar-ikon-kutu"><partial name="_Ikon" model="@("saat")" /></span>
+            <div><div class="fw-semibold">Bekleme yok</div><div class="small text-muted">Boş saatler anında görünür; sıra panosu bekleme süresini gösterir.</div></div>
+        </div>
+    </div>
+}
+else
+{
+    <section class="ar-hero mb-4 py-4 py-md-5">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
+            <div>
+                <span class="ar-hero-etiket mb-2"><partial name="_Ikon" model="@("kullanici")" /> @(rol == "" ? "Kullanıcı" : rol)</span>
+                <h1 class="h2 mb-1">@selam, @User.Identity!.Name</h1>
+                <p class="lead mb-0">@simdi.ToString("d MMMM yyyy, dddd", tr)</p>
+            </div>
+            @if (kartlar.FirstOrDefault(k => k.Ana) is { Baslik: not null } ana)
+            {
+                <a class="btn btn-light btn-lg px-4" asp-controller="@ana.Controller" asp-action="@ana.Action">@ana.Baslik</a>
+            }
+        </div>
+    </section>
+
+    @if (kartlar.Count > 0)
     {
-        <a class="btn btn-primary" asp-controller="Hesap" asp-action="Giris">Giriş yap</a>
-        <a class="btn btn-outline-primary" asp-controller="Hesap" asp-action="Kayit">Kayıt ol</a>
-
-        <div class="row row-cols-1 row-cols-md-3 g-3 mt-4 text-start">
-            <div class="col"><div class="border rounded p-3 h-100"><h2 class="h6">1. Belirtilerinizi girin</h2><p class="small text-muted mb-0">Listeden seçin, şiddetini belirtin, isterseniz kendi cümlelerinizle yazın.</p></div></div>
-            <div class="col"><div class="border rounded p-3 h-100"><h2 class="h6">2. Bölüm önerisi alın</h2><p class="small text-muted mb-0">Kurallara (ve onay verirseniz yapay zekâya) göre uygun poliklinik, gerekçesiyle. Acil durumlar ayrıca uyarılır.</p></div></div>
-            <div class="col"><div class="border rounded p-3 h-100"><h2 class="h6">3. Randevunuzu alın</h2><p class="small text-muted mb-0">Boş saati seçin; onay ve hatırlatma bildirimleri size gelsin.</p></div></div>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
+            @foreach (var k in kartlar)
+            {
+                <div class="col">
+                    <a class="card h-100 text-decoration-none" asp-controller="@k.Controller" asp-action="@k.Action">
+                        <div class="card-body p-4">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <span class="ar-ikon-kutu @(k.Ana ? "ana" : "")"><partial name="_Ikon" model="@k.Ikon" /></span>
+                                <span class="ar-kart-ok"><partial name="_Ikon" model="@("ok")" /></span>
+                            </div>
+                            <h2 class="h6 card-title text-body fw-bold">@k.Baslik</h2>
+                            <p class="card-text small text-muted mb-0">@k.Aciklama</p>
+                        </div>
+                    </a>
+                </div>
+            }
         </div>
     }
-    else
-    {
-        <p>Hoş geldiniz, <strong>@User.Identity.Name</strong>.</p>
-    }
-</div>
-
-@if (kartlar.Count > 0)
-{
-    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
-        @foreach (var k in kartlar)
-        {
-            <div class="col">
-                <a class="card h-100 text-decoration-none @(k.Ana ? "border-primary" : "")" asp-controller="@k.Controller" asp-action="@k.Action">
-                    <div class="card-body">
-                        <h2 class="h6 card-title @(k.Ana ? "text-primary" : "text-body")">@k.Baslik</h2>
-                        <p class="card-text small text-muted mb-0">@k.Aciklama</p>
-                    </div>
-                </a>
-            </div>
-        }
-    </div>
 }
