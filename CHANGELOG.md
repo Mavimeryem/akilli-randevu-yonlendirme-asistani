@@ -2,6 +2,16 @@
 
 Sürüm numaraları [Anlamsal Sürümleme](https://semver.org/lang/tr/) kurallarına uyar.
 
+## [1.0.1] – 2026-11-28 · Teslim öncesi tamamlama
+### Eklendi
+- **Takvim bildirimi (H9 "Takvim Bildirim"):** Randevularım sayfasında "Takvime ekle"; randevu `.ics` (RFC 5545) dosyası olarak iner, telefon takvimi 1 gün ve 1 saat önce hatırlatır. 9 test.
+- **Yeni arayüz tasarımı:** petrol mavisi/turkuaz tema, sabit üst menü, karşılama alanı, ikonlu kartlar, giriş/kayıt panelleri, yumuşak durum rozetleri.
+- **Final raporu:** [docs/final-rapor.md](docs/final-rapor.md).
+
+### Değişti
+- Yerel canlı demo verisi (`veri/`) `.gitignore` ile depo dışında tutuluyor.
+- Test sayısı 180, satır kapsamı %89,4.
+
 ## [1.0.0] – 2026-11-17 · Final sürüm
 ### Eklendi
 - **H9 – Bildirim:** uygulama içi bildirimler; Brevo REST API ile e-posta (giden kutusu deseni, tekrar deneme, 429/5xx yönetimi); randevudan 24 saat önce hatırlatma; arka plan servisi; anahtar ortam değişkeninde.

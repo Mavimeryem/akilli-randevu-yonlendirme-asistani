@@ -135,6 +135,8 @@ Bu hafta yapay zekâ hem geliştirme aracı hem de **ürünün parçası** olara
 | Uçtan uca doğrulama listesi | Claude (Claude Code) | Gereksinimleri testlere eşleme | Eşlemede eksik bulunan "hasta iptali → doktora bildirim" senaryosu için test eklendi |
 | Demo senaryosu ve sunum anahattı | Claude (Claude Code) | Sıra ve süre planı | Slayt metinleri öğrenci tarafından yazılacak |
 | CHANGELOG ve sürüm etiketi | Claude (Claude Code) | Sürüm notları | Commit geçmişiyle karşılaştırıldı |
+| Teslim öncesi eksik taraması | Claude (Claude Code) | Haftalık tablolarla karşılaştırma | 9. haftanın "Takvim Bildirim" maddesi eksik bulundu; `.ics` takvim bildirimi ve 9 test eklendi |
+| Arayüz tasarımı | Claude (Claude Code) | Renk teması, karşılama alanı, kartlar, ikonlar | Masaüstü, telefon (390 px) ve üç rolün sayfaları ekran görüntüsüyle kontrol edildi; boş hata kutusu ve gri form alanları düzeltildi |
 
 ---
 

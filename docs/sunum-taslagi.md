@@ -13,7 +13,7 @@ Bu dosya yalnızca bir **anahat**tır; slaytlar öğrenci tarafından kendi cüm
 | 7 | Yapay zekâ | Neden ikinci görüş olarak kullanıldı; JSON şeması, doğrulama, maskeleme, onay, geri dönüş |
 | 8 | Dış API ve bildirim | Giden kutusu deseni, tekrar deneme; anahtarlar ortam değişkeninde |
 | 9 | Güvenlik ve KVKK | PBKDF2, rol + sahiplik kontrolü, erişim izi, maskeli sıra panosu, CSV'de ad yok |
-| 10 | Test | 164+ test, kapsam, CI; H-03 hatasının hikâyesi |
+| 10 | Test | 180 test, %89 kapsam, CI; H-03 hatasının hikâyesi |
 | 11 | Canlı demo | `final-demo-senaryosu.md` |
 | 12 | Sonuç | Öğrendiklerim, sınırlar, gelecek çalışmalar (kalıcı veritabanı, SMS, mobil uyum, klinik doğrulama) |
 

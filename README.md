@@ -18,7 +18,7 @@ Hasta belirtilerini girer, sistem uygun polikliniği önerir (kural tabanlı + i
 | **Doktor** | Günlük slot takvimi · randevu onaylama, tamamlama, gelmedi işaretleme · muayene notu · yalnızca kendi hastalarının geçmişi · sıra panosu |
 | **Yönetici** | Tüm randevular ve kullanıcılar · istatistikler (yoğunluk, doluluk, iptal/gelmeme, bekleme) ve CSV dışa aktarma · e-posta gönderim kayıtları · hasta geçmişi erişim izleri |
 
-Arka planda: randevudan 24 saat önce hatırlatma, randevu olaylarında uygulama içi bildirim ve (anahtar verilirse) e-posta.
+Arka planda: randevudan 24 saat önce hatırlatma, randevu olaylarında uygulama içi bildirim ve (anahtar verilirse) e-posta. Hasta randevusunu **Takvime ekle** ile telefon takvimine ekleyebilir; takvim 1 gün ve 1 saat önce hatırlatır.
 
 ## Teknolojiler
 
@@ -71,7 +71,7 @@ Tam liste: [docs/teknik-dokumantasyon.md](docs/teknik-dokumantasyon.md#6-yapıla
 dotnet test
 ```
 
-171 test (birim, bileşen, web ve uçtan uca). Satır kapsamı yaklaşık %89. Her push'ta GitHub Actions; derleme, migration/model uyumu, testler, kapsam raporu ve Docker imajı duman testini çalıştırır. Rapor: [docs/test-raporu.md](docs/test-raporu.md).
+180 test (birim, bileşen, web ve uçtan uca). Satır kapsamı %89,4. Her push'ta GitHub Actions; derleme, migration/model uyumu, testler, kapsam raporu ve Docker imajı duman testini çalıştırır. Rapor: [docs/test-raporu.md](docs/test-raporu.md).
 
 ## Belgeler
 
@@ -88,7 +88,8 @@ dotnet test
 | [test-raporu.md](docs/test-raporu.md), [hata-listesi.md](docs/hata-listesi.md) | Test sonuçları ve hatalar |
 | [uctan-uca-dogrulama.md](docs/uctan-uca-dogrulama.md) | Gereksinim → doğrulama eşlemesi, sunum öncesi kontrol listesi |
 | [final-demo-senaryosu.md](docs/final-demo-senaryosu.md), [sunum-taslagi.md](docs/sunum-taslagi.md) | Savunma demosu ve sunum anahattı |
-| [CHANGELOG.md](CHANGELOG.md) | Sürüm geçmişi (`v0.8.0`, `v1.0.0`) |
+| [final-rapor.md](docs/final-rapor.md) | Final raporu: haftalık teslimler, sayılar, sınırlar |
+| [CHANGELOG.md](CHANGELOG.md) | Sürüm geçmişi (`v0.8.0`, `v1.0.0`, `v1.0.1`) |
 | [ai-kullanim-gunlugu.md](docs/ai-kullanim-gunlugu.md) | Yapay zekâ araçlarının kullanımı |
 
 ## Haftalık ilerleme
@@ -101,7 +102,7 @@ dotnet test
 | 6 | Randevu takvimi ve yönetimi | ✅ |
 | 7 | Belirti girişi ve temel yönlendirme | ✅ |
 | 8 | Ara sürüm entegrasyonu ve vize hazırlık | ✅ |
-| 9 | Harici API entegrasyonu: e-posta bildirim ve hatırlatma | ✅ |
+| 9 | Harici API entegrasyonu: e-posta ve takvim bildirimi, hatırlatma | ✅ |
 | 10 | Yapay zekâ bileşeni: belirtiden bölüm yönlendirme (Claude) | ✅ |
 | 11 | Hasta geçmişi modülü | ✅ |
 | 12 | Randevu istatistikleri ve sıra panosu | ✅ |
