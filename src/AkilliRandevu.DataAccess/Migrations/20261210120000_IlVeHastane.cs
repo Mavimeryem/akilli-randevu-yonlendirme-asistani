@@ -1,6 +1,4 @@
 using System;
-using AkilliRandevu.DataAccess.Context;
-using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
@@ -8,11 +6,9 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace AkilliRandevu.DataAccess.Migrations
 {
     /// <summary>
-    /// Randevuda il seçimi: Hastaneler tablosu (ad + il) ve Doktorlar.HastaneId. Elle yazıldı; CI'da model uyumu doğrulanır.
+    /// Randevuda il seçimi: Hastaneler tablosu (ad + il) ve Doktorlar.HastaneId. Elle yazıldı; hedef modeli Designer dosyasında. CI'da model uyumu doğrulanır.
     /// Mevcut doktorlar varsayılan olarak 1 numaralı hastaneye bağlanır, ardından örnek veriye göre güncellenir.
     /// </summary>
-    [DbContext(typeof(AppDbContext))]
-    [Migration("20261210120000_IlVeHastane")]
     public partial class IlVeHastane : Migration
     {
         private static readonly DateTime T0 = new DateTime(2026, 10, 1, 8, 0, 0, 0, DateTimeKind.Utc);
