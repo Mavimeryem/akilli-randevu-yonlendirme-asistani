@@ -38,6 +38,8 @@ namespace AkilliRandevu.DataAccess.Migrations
             migrationBuilder.InsertData(
                 table: "Hastaneler",
                 columns: new[] { "Id", "Ad", "Il", "OlusturmaTarihi" },
+                // Bu migration'ın Designer dosyası (hedef model) yok: sütun türleri açıkça verilmeli.
+                columnTypes: new[] { "INTEGER", "TEXT", "TEXT", "TEXT" },
                 values: new object[,]
                 {
                     { 1, "Bingöl Merkez Polikliniği", "Bingöl", T0 },
@@ -52,16 +54,9 @@ namespace AkilliRandevu.DataAccess.Migrations
                 nullable: false,
                 defaultValue: 1);
 
-            int[] hastaneler = [1, 2, 1, 2, 1, 1, 2, 1, 3, 3];
-            for (int i = 0; i < hastaneler.Length; i++)
-            {
-                migrationBuilder.UpdateData(
-                    table: "Doktorlar",
-                    keyColumn: "Id",
-                    keyValue: i + 1,
-                    column: "HastaneId",
-                    value: hastaneler[i]);
-            }
+            // Örnek veri: 1 Bingöl (varsayılan), 2 Elazığ, 3 Diyarbakır.
+            migrationBuilder.Sql("UPDATE \"Doktorlar\" SET \"HastaneId\" = 2 WHERE \"Id\" IN (2, 4, 7);");
+            migrationBuilder.Sql("UPDATE \"Doktorlar\" SET \"HastaneId\" = 3 WHERE \"Id\" IN (9, 10);");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Hastaneler_Il",
