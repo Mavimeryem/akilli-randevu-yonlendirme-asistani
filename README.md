@@ -6,7 +6,7 @@ Hasta belirtilerini girer, sistem uygun polikliniği önerir (kural tabanlı + i
 
 > **Proje:** P06 – Bilgisayar Uygulamaları I, Bingöl Üniversitesi · **Öğrenci:** Meryem MAVİ (251161042)
 >
-> **Canlı demo:** _Render'a dağıtıldıktan sonra adres buraya eklenecek_ (adımlar: [docs/dagitim.md](docs/dagitim.md))
+> **Canlı demo:** https://akilli-randevu.onrender.com (Render, ücretsiz plan: ilk açılış 30–60 sn sürebilir) · Demo hesaplar: `hasta1@ornek.test`, `doktor3@ornek.test`, `yonetici@ornek.test` / `Demo1234`
 >
 > ⚠️ Bu bir ders projesidir. Gerçek bir sağlık kuruluşu değildir, tıbbi tavsiye vermez; bütün veriler sentetiktir.
 
