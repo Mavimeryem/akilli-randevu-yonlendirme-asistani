@@ -2,6 +2,15 @@
 
 Sürüm numaraları [Anlamsal Sürümleme](https://semver.org/lang/tr/) kurallarına uyar.
 
+## [1.2.0] – 2026-12-10 · İl seçimi, rol sekmeli giriş, ortada bildirimler
+### Eklendi
+- **Randevuda il seçimi:** İl → bölüm → doktor → gün. Yeni `Hastaneler` tablosu (ad, il) ve `Doktorlar.HastaneId` (migration `IlVeHastane`); örnek veride 3 il (Bingöl, Elazığ, Diyarbakır). Doktor listesinde hastane adı; seçilen ilde olmayan bölüm için uyarı.
+- **Rol sekmeli giriş:** Hasta / Doktor / Yönetici girişi sekmeleri; sekme hesabın rolüyle uyuşmazsa oturum açılmaz ve doğru sekme söylenir. Ana sayfada üç giriş kartı.
+- **Ortada açılan bildirimler:** işlem mesajları ve okunmamış yeni bildirimler ekranın ortasında pencere olarak; aynı bildirim tekrar gösterilmez, "Okundu say" bulunulan sayfada kalır.
+
+### Değişti
+- **Belirti şiddeti yazılarak da girilir:** kaydırıcının yanındaki 1–10 sayı kutusu forma giden değerdir; ikisi birbirini günceller, şiddet değişince belirti otomatik işaretlenir.
+
 ## [1.1.0] – 2026-11-28 · Sohbet asistanı
 ### Eklendi
 - **Sohbet asistanı:** her sayfanın sağ alt köşesinde "Asistan" balonu; site kullanımıyla ilgili soruları cevaplar, ilgili sayfaya bağlantı verir. Acil ifadelerde yapay zekâ çağrılmadan 112 uyarısı; yapay zekâ yoksa ya da hata verirse kural tabanlı cevap; kişisel veri maskeleme; izinli sayfa listesi; 10 dakikada 20 mesaj sınırı; sohbet sunucuda saklanmaz. 24 test. Toplam 217 test, satır kapsamı %89,7.

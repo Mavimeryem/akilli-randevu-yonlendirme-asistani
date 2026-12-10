@@ -23,6 +23,7 @@ public static class SentetikVeri
     internal static void Ekle(ModelBuilder mb)
     {
         BolumleriEkle(mb);
+        HastaneleriEkle(mb);
         BelirtileriEkle(mb);
         KullanicilariEkle(mb);
         BelirtiKayitlariniEkle(mb);
@@ -41,6 +42,24 @@ public static class SentetikVeri
         {
             Id = i + 1,
             Ad = ad,
+            OlusturmaTarihi = T0
+        }));
+    }
+
+    /// <summary>Hastaneler uydurmadır (gerçek kurum değildir). Doktor → hastane eşlemesi KullanicilariEkle içinde.</summary>
+    private static void HastaneleriEkle(ModelBuilder mb)
+    {
+        (string ad, string il)[] hastaneler =
+        [
+            ("Bingöl Merkez Polikliniği", "Bingöl"),
+            ("Elazığ Şehir Polikliniği", "Elazığ"),
+            ("Diyarbakır Bağlar Polikliniği", "Diyarbakır")
+        ];
+        mb.Entity<Hastane>().HasData(hastaneler.Select((h, i) => new Hastane
+        {
+            Id = i + 1,
+            Ad = h.ad,
+            Il = h.il,
             OlusturmaTarihi = T0
         }));
     }
@@ -97,19 +116,19 @@ public static class SentetikVeri
             Kullanici(1, "Sistem", "Yöneticisi", "yonetici@ornek.test", Rol.Yonetici)
         };
 
-        // Doktorlar: kullanıcı 2-11, doktor 1-10
-        (string ad, string soyad, string unvan, int bolumId)[] doktorlar =
+        // Doktorlar: kullanıcı 2-11, doktor 1-10. Hastane: 1 Bingöl, 2 Elazığ, 3 Diyarbakır.
+        (string ad, string soyad, string unvan, int bolumId, int hastaneId)[] doktorlar =
         [
-            ("Ayşe", "Kaya", "Uzm. Dr.", 1),
-            ("Mehmet", "Demir", "Doç. Dr.", 1),
-            ("Zeynep", "Çelik", "Prof. Dr.", 2),
-            ("Ali", "Şahin", "Uzm. Dr.", 2),
-            ("Elif", "Yıldız", "Uzm. Dr.", 3),
-            ("Mustafa", "Aydın", "Op. Dr.", 4),
-            ("Fatma", "Öztürk", "Op. Dr.", 5),
-            ("Hasan", "Arslan", "Doç. Dr.", 6),
-            ("Merve", "Doğan", "Uzm. Dr.", 7),
-            ("Emre", "Kılıç", "Uzm. Dr.", 8)
+            ("Ayşe", "Kaya", "Uzm. Dr.", 1, 1),
+            ("Mehmet", "Demir", "Doç. Dr.", 1, 2),
+            ("Zeynep", "Çelik", "Prof. Dr.", 2, 1),
+            ("Ali", "Şahin", "Uzm. Dr.", 2, 2),
+            ("Elif", "Yıldız", "Uzm. Dr.", 3, 1),
+            ("Mustafa", "Aydın", "Op. Dr.", 4, 1),
+            ("Fatma", "Öztürk", "Op. Dr.", 5, 2),
+            ("Hasan", "Arslan", "Doç. Dr.", 6, 1),
+            ("Merve", "Doğan", "Uzm. Dr.", 7, 3),
+            ("Emre", "Kılıç", "Uzm. Dr.", 8, 3)
         ];
         for (int i = 0; i < doktorlar.Length; i++)
         {
@@ -142,6 +161,7 @@ public static class SentetikVeri
             Id = i + 1,
             KullaniciId = i + 2,
             BolumId = d.bolumId,
+            HastaneId = d.hastaneId,
             Unvan = d.unvan,
             OlusturmaTarihi = T0
         }));

@@ -16,6 +16,7 @@ public class AppDbContext : DbContext
     public DbSet<Hasta> Hastalar => Set<Hasta>();
     public DbSet<Doktor> Doktorlar => Set<Doktor>();
     public DbSet<Bolum> Bolumler => Set<Bolum>();
+    public DbSet<Hastane> Hastaneler => Set<Hastane>();
     public DbSet<Belirti> Belirtiler => Set<Belirti>();
     public DbSet<BelirtiBolum> BelirtiBolumleri => Set<BelirtiBolum>();
     public DbSet<BelirtiKaydi> BelirtiKayitlari => Set<BelirtiKaydi>();
@@ -64,6 +65,19 @@ public class AppDbContext : DbContext
              .WithMany(b => b.Doktorlar)
              .HasForeignKey(x => x.BolumId)
              .OnDelete(DeleteBehavior.Restrict);
+            // 1-N: Hastane - Doktor. Doktoru olan hastane silinemez.
+            e.HasOne(x => x.Hastane)
+             .WithMany(h => h.Doktorlar)
+             .HasForeignKey(x => x.HastaneId)
+             .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        modelBuilder.Entity<Hastane>(e =>
+        {
+            e.Property(x => x.Ad).HasMaxLength(150).IsRequired();
+            e.Property(x => x.Il).HasMaxLength(50).IsRequired();
+            // Randevu ekranı: "bu ildeki hastaneler"
+            e.HasIndex(x => x.Il);
         });
 
         modelBuilder.Entity<Bolum>(e =>

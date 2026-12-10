@@ -720,6 +720,9 @@ namespace AkilliRandevu.DataAccess.Migrations
                     b.Property<int>("BolumId")
                         .HasColumnType("INTEGER");
 
+                    b.Property<int>("HastaneId")
+                        .HasColumnType("INTEGER");
+
                     b.Property<int>("KullaniciId")
                         .HasColumnType("INTEGER");
 
@@ -735,6 +738,8 @@ namespace AkilliRandevu.DataAccess.Migrations
 
                     b.HasIndex("BolumId");
 
+                    b.HasIndex("HastaneId");
+
                     b.HasIndex("KullaniciId")
                         .IsUnique();
 
@@ -745,6 +750,7 @@ namespace AkilliRandevu.DataAccess.Migrations
                         {
                             Id = 1,
                             BolumId = 1,
+                            HastaneId = 1,
                             KullaniciId = 2,
                             OlusturmaTarihi = new DateTime(2026, 10, 1, 8, 0, 0, 0, DateTimeKind.Utc),
                             Unvan = "Uzm. Dr."
@@ -753,6 +759,7 @@ namespace AkilliRandevu.DataAccess.Migrations
                         {
                             Id = 2,
                             BolumId = 1,
+                            HastaneId = 2,
                             KullaniciId = 3,
                             OlusturmaTarihi = new DateTime(2026, 10, 1, 8, 0, 0, 0, DateTimeKind.Utc),
                             Unvan = "Doç. Dr."
@@ -761,6 +768,7 @@ namespace AkilliRandevu.DataAccess.Migrations
                         {
                             Id = 3,
                             BolumId = 2,
+                            HastaneId = 1,
                             KullaniciId = 4,
                             OlusturmaTarihi = new DateTime(2026, 10, 1, 8, 0, 0, 0, DateTimeKind.Utc),
                             Unvan = "Prof. Dr."
@@ -769,6 +777,7 @@ namespace AkilliRandevu.DataAccess.Migrations
                         {
                             Id = 4,
                             BolumId = 2,
+                            HastaneId = 2,
                             KullaniciId = 5,
                             OlusturmaTarihi = new DateTime(2026, 10, 1, 8, 0, 0, 0, DateTimeKind.Utc),
                             Unvan = "Uzm. Dr."
@@ -777,6 +786,7 @@ namespace AkilliRandevu.DataAccess.Migrations
                         {
                             Id = 5,
                             BolumId = 3,
+                            HastaneId = 1,
                             KullaniciId = 6,
                             OlusturmaTarihi = new DateTime(2026, 10, 1, 8, 0, 0, 0, DateTimeKind.Utc),
                             Unvan = "Uzm. Dr."
@@ -785,6 +795,7 @@ namespace AkilliRandevu.DataAccess.Migrations
                         {
                             Id = 6,
                             BolumId = 4,
+                            HastaneId = 1,
                             KullaniciId = 7,
                             OlusturmaTarihi = new DateTime(2026, 10, 1, 8, 0, 0, 0, DateTimeKind.Utc),
                             Unvan = "Op. Dr."
@@ -793,6 +804,7 @@ namespace AkilliRandevu.DataAccess.Migrations
                         {
                             Id = 7,
                             BolumId = 5,
+                            HastaneId = 2,
                             KullaniciId = 8,
                             OlusturmaTarihi = new DateTime(2026, 10, 1, 8, 0, 0, 0, DateTimeKind.Utc),
                             Unvan = "Op. Dr."
@@ -801,6 +813,7 @@ namespace AkilliRandevu.DataAccess.Migrations
                         {
                             Id = 8,
                             BolumId = 6,
+                            HastaneId = 1,
                             KullaniciId = 9,
                             OlusturmaTarihi = new DateTime(2026, 10, 1, 8, 0, 0, 0, DateTimeKind.Utc),
                             Unvan = "Doç. Dr."
@@ -809,6 +822,7 @@ namespace AkilliRandevu.DataAccess.Migrations
                         {
                             Id = 9,
                             BolumId = 7,
+                            HastaneId = 3,
                             KullaniciId = 10,
                             OlusturmaTarihi = new DateTime(2026, 10, 1, 8, 0, 0, 0, DateTimeKind.Utc),
                             Unvan = "Uzm. Dr."
@@ -817,6 +831,7 @@ namespace AkilliRandevu.DataAccess.Migrations
                         {
                             Id = 10,
                             BolumId = 8,
+                            HastaneId = 3,
                             KullaniciId = 11,
                             OlusturmaTarihi = new DateTime(2026, 10, 1, 8, 0, 0, 0, DateTimeKind.Utc),
                             Unvan = "Uzm. Dr."
@@ -963,6 +978,55 @@ namespace AkilliRandevu.DataAccess.Migrations
                     b.HasIndex("HastaId", "OlusturmaTarihi");
 
                     b.ToTable("ErisimKayitlari", (string)null);
+                });
+
+            modelBuilder.Entity("AkilliRandevu.Entities.Concrete.Hastane", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Ad")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Il")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("OlusturmaTarihi")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Il");
+
+                    b.ToTable("Hastaneler", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Ad = "Bingöl Merkez Polikliniği",
+                            Il = "Bingöl",
+                            OlusturmaTarihi = new DateTime(2026, 10, 1, 8, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Ad = "Elazığ Şehir Polikliniği",
+                            Il = "Elazığ",
+                            OlusturmaTarihi = new DateTime(2026, 10, 1, 8, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Ad = "Diyarbakır Bağlar Polikliniği",
+                            Il = "Diyarbakır",
+                            OlusturmaTarihi = new DateTime(2026, 10, 1, 8, 0, 0, 0, DateTimeKind.Utc)
+                        });
                 });
 
             modelBuilder.Entity("AkilliRandevu.Entities.Concrete.Hasta", b =>
@@ -1593,6 +1657,12 @@ namespace AkilliRandevu.DataAccess.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("AkilliRandevu.Entities.Concrete.Hastane", "Hastane")
+                        .WithMany("Doktorlar")
+                        .HasForeignKey("HastaneId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.HasOne("AkilliRandevu.Entities.Concrete.Kullanici", "Kullanici")
                         .WithOne("Doktor")
                         .HasForeignKey("AkilliRandevu.Entities.Concrete.Doktor", "KullaniciId")
@@ -1600,6 +1670,8 @@ namespace AkilliRandevu.DataAccess.Migrations
                         .IsRequired();
 
                     b.Navigation("Bolum");
+
+                    b.Navigation("Hastane");
 
                     b.Navigation("Kullanici");
                 });
@@ -1720,6 +1792,11 @@ namespace AkilliRandevu.DataAccess.Migrations
             modelBuilder.Entity("AkilliRandevu.Entities.Concrete.Doktor", b =>
                 {
                     b.Navigation("Randevular");
+                });
+
+            modelBuilder.Entity("AkilliRandevu.Entities.Concrete.Hastane", b =>
+                {
+                    b.Navigation("Doktorlar");
                 });
 
             modelBuilder.Entity("AkilliRandevu.Entities.Concrete.Hasta", b =>

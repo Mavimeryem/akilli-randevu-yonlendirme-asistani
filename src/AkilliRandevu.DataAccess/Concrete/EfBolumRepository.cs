@@ -14,6 +14,7 @@ public class EfBolumRepository : EfRepository<Bolum>, IBolumRepository
     public Task<List<Bolum>> GetDoktorlarIleAsync() =>
         Set.AsNoTracking()
            .Include(b => b.Doktorlar).ThenInclude(d => d.Kullanici)
+           .Include(b => b.Doktorlar).ThenInclude(d => d.Hastane)
            .Where(b => b.AktifMi)
            .OrderBy(b => b.Ad)
            .ToListAsync();

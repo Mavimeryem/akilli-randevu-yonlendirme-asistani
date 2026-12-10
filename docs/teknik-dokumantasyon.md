@@ -23,14 +23,14 @@ Projenin dışarıya açık bir JSON API'si yok; tüm işlevler sunucu tarafınd
 | GET | `/` | herkes | Ana sayfa, rolüne göre hızlı erişim |
 | GET | `/Home/Gizlilik` | herkes | Gizlilik ve KVKK aydınlatma metni |
 | GET | `/saglik` | herkes | Sağlık kontrolü ("Healthy") |
-| GET/POST | `/Hesap/Giris`, `/Hesap/Kayit` | anonim | Giriş, hasta kaydı |
+| GET/POST | `/Hesap/Giris?rol=Hasta\|Doktor\|Yonetici`, `/Hesap/Kayit` | anonim | Rol sekmeli giriş (sekme hesabın rolüyle uyuşmalı), hasta kaydı |
 | POST | `/Hesap/Cikis` | giriş yapmış | Çıkış |
 | GET/POST | `/Hesap/SifremiUnuttum` | anonim | E-postaya 6 haneli şifre sıfırlama kodu (dakikada 1) |
 | GET/POST | `/Hesap/SifreSifirla` | anonim | Kod + yeni şifre (15 dk, 5 deneme, tek kullanımlık) |
 | GET/POST | `/Belirti/Giris` | Hasta | Belirti girişi (+ isteğe bağlı yapay zekâ onayı) |
 | GET | `/Belirti/Sonuc/{id}` | Hasta (sahibi) | Yönlendirme sonucu |
 | GET | `/Belirti/Kayitlarim` | Hasta | Belirti kayıtları |
-| GET/POST | `/Randevu/Al` | Hasta | Bölüm → doktor → gün → boş saat; randevu talebi |
+| GET/POST | `/Randevu/Al?il=&bolumId=&doktorId=&gun=` | Hasta | İl → bölüm → doktor → gün → boş saat; randevu talebi |
 | POST | `/Randevu/DurumDegistir` | giriş yapmış (kurala göre) | Onay, iptal, tamamlandı, gelmedi |
 | GET | `/Hasta/Randevularim` | Hasta | Randevular, iptal |
 | GET | `/Hasta/TakvimeEkle/{id}` | Hasta (sahibi) | Randevuyu takvime eklemek için `.ics` dosyası |
@@ -79,7 +79,7 @@ ASP.NET Core'da `Bolum:Alan` ayarı ortam değişkeni olarak `Bolum__Alan` yazı
 **Gizli anahtarlar depoda değildir.** `appsettings.json` içinde ilgili alanlar boştur. Değerler yerelde `dotnet user-secrets`, sunucuda platformun ortam değişkenleri ekranından verilir.
 
 ## 7. Veritabanı
-- EF Core migration'ları: `IlkSema` (H4), `Hafta9Bildirim`, `Hafta10YapayZeka`, `Hafta11ErisimKaydi`. Uygulama açılırken bekleyen migration'lar otomatik uygulanır.
+- EF Core migration'ları: `IlkSema` (H4), `Hafta9Bildirim`, `Hafta10YapayZeka`, `Hafta11ErisimKaydi`, `IlVeHastane`. Uygulama açılırken bekleyen migration'lar otomatik uygulanır.
 - Sentetik örnek veri (`SentetikVeri.cs`): 8 bölüm, 16 belirti, 10 doktor, 8 hasta, 10 randevu. Gerçek kişisel veri yok.
 - 9. haftadan sonraki migration'lar, geliştirme bilgisayarında `dotnet ef` çalışmadığı için elle yazıldı. Doğrulukları CI'da `has-pending-model-changes` ve migration testleriyle kontrol ediliyor.
 

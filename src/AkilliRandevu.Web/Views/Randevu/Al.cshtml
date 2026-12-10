@@ -25,28 +25,43 @@ else
     {
         <input type="hidden" name="belirtiKaydiId" value="@k" />
     }
-    <div class="col-md-4">
-        <label class="form-label" for="bolumId">1. Bölüm</label>
-        <select class="form-select" id="bolumId" name="bolumId" onchange="this.form.doktorId.value=''; this.form.submit()">
-            <option value="">Bölüm seçin…</option>
+    <div class="col-sm-6 col-lg-3">
+        <label class="form-label" for="il">1. İl</label>
+        <select class="form-select" id="il" name="il" onchange="this.form.doktorId.value=''; this.form.submit()">
+            <option value="">İl seçin…</option>
+            @foreach (var il in Model.Iller)
+            {
+                <option value="@il" selected="@(il == Model.Il)">@il</option>
+            }
+        </select>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <label class="form-label" for="bolumId">2. Bölüm</label>
+        @if (Model.Il is null && Model.BolumId is int bekleyenBolum)
+        {
+            @* İl seçilince önerilen bölüm kaybolmasın *@
+            <input type="hidden" name="bolumId" value="@bekleyenBolum" />
+        }
+        <select class="form-select" id="bolumId" name="bolumId" onchange="this.form.doktorId.value=''; this.form.submit()" disabled="@(Model.Il is null)">
+            <option value="">@(Model.Il is null ? "Önce il seçin" : "Bölüm seçin…")</option>
             @foreach (var b in Model.Bolumler)
             {
                 <option value="@b.Id" selected="@(b.Id == Model.BolumId)">@b.Ad</option>
             }
         </select>
     </div>
-    <div class="col-md-4">
-        <label class="form-label" for="doktorId">2. Doktor</label>
-        <select class="form-select" id="doktorId" name="doktorId" onchange="this.form.submit()" disabled="@(Model.SeciliBolum is null)">
+    <div class="col-sm-6 col-lg-3">
+        <label class="form-label" for="doktorId">3. Doktor</label>
+        <select class="form-select" id="doktorId" name="doktorId" onchange="this.form.submit()" disabled="@(Model.SeciliBolum is null || Model.Il is null)">
             <option value="">Doktor seçin…</option>
             @foreach (var d in Model.SeciliBolum?.Doktorlar ?? [])
             {
-                <option value="@d.Id" selected="@(d.Id == Model.DoktorId)">@d.Unvan @d.Kullanici.Ad @d.Kullanici.Soyad</option>
+                <option value="@d.Id" selected="@(d.Id == Model.DoktorId)">@d.Unvan @d.Kullanici.Ad @d.Kullanici.Soyad · @d.Hastane.Ad</option>
             }
         </select>
     </div>
-    <div class="col-md-4">
-        <label class="form-label" for="gun">3. Gün</label>
+    <div class="col-sm-6 col-lg-3">
+        <label class="form-label" for="gun">4. Gün</label>
         <input class="form-control" type="date" id="gun" name="gun" onchange="this.form.submit()"
                value="@Model.Gun.ToString("yyyy-MM-dd")"
                min="@Model.EnErkenGun.ToString("yyyy-MM-dd")" max="@Model.EnGecGun.ToString("yyyy-MM-dd")" />
@@ -54,9 +69,19 @@ else
     <noscript><div class="col-12"><button class="btn btn-outline-primary">Göster</button></div></noscript>
 </form>
 
+@if (Model.Il is null && Model.BolumId is int onerilen && Model.Bolumler.FirstOrDefault(b => b.Id == onerilen) is { } onerilenBolum)
+{
+    <div class="alert alert-info small">Önerilen bölüm: <strong>@onerilenBolum.Ad</strong>. Randevu almak istediğiniz ili seçin.</div>
+}
+@if (Model.IldeOlmayanBolum is string yok)
+{
+    <div class="alert alert-warning small">@Model.Il ilinde <strong>@yok</strong> bölümünde doktor bulunmuyor. Başka bir il ya da bölüm seçin.</div>
+}
+
 @if (Model.SeciliDoktor is { } doktor)
 {
-    <h2 class="h5">4. Saat seçin – @Model.Gun.ToString("dd.MM.yyyy dddd")</h2>
+    <h2 class="h5 mb-1">5. Saat seçin – @Model.Gun.ToString("dd.MM.yyyy dddd")</h2>
+    <p class="text-muted small mb-3">@doktor.Unvan @doktor.Kullanici.Ad @doktor.Kullanici.Soyad · @doktor.Hastane.Ad, @doktor.Hastane.Il</p>
 
     @if (Model.Slotlar.Count == 0)
     {
@@ -76,6 +101,7 @@ else
                       onsubmit="return confirm('@s.Baslangic.ToString("dd.MM.yyyy HH:mm") için randevu talebi oluşturulsun mu?');">
                     <input type="hidden" name="doktorId" value="@doktor.Id" />
                     <input type="hidden" name="bolumId" value="@Model.BolumId" />
+                    <input type="hidden" name="il" value="@Model.Il" />
                     <input type="hidden" name="belirtiKaydiId" value="@Model.BelirtiKaydiId" />
                     <input type="hidden" name="baslangic" value="@s.Baslangic.ToString("yyyy-MM-ddTHH:mm")" />
                     <button type="submit" class="btn btn-outline-primary">@s.Baslangic.ToString("HH:mm")</button>

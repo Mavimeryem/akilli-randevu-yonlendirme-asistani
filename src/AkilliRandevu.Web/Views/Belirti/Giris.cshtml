@@ -28,9 +28,11 @@
                     </div>
                     <div class="d-flex align-items-center gap-2 mt-1 siddet-alani">
                         <label class="small text-muted" asp-for="Belirtiler[i].Siddet">Şiddet</label>
-                        <input type="range" class="form-range" min="1" max="10" step="1" asp-for="Belirtiler[i].Siddet"
-                               oninput="this.nextElementSibling.textContent = this.value" />
-                        <output class="badge text-bg-secondary" style="min-width: 2rem">@b.Siddet</output>
+                        @* Kaydırıcı yalnızca görsel yardımcıdır (adı yok); forma giden değer yanındaki sayı kutusudur. *@
+                        <input type="range" class="form-range siddet-kaydirici" min="1" max="10" step="1" value="@b.Siddet"
+                               aria-label="@b.Ad şiddeti (kaydırıcı)" tabindex="-1" />
+                        <input type="number" class="form-control form-control-sm text-center siddet-sayi" min="1" max="10" step="1"
+                               inputmode="numeric" style="width: 4.25rem" asp-for="Belirtiler[i].Siddet" title="1 ile 10 arasında yazın" />
                     </div>
                 </div>
             </div>
@@ -67,10 +69,26 @@
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
     <script>
-        // Seçilmeyen belirtinin şiddet çubuğu soluk görünür.
+        // Seçilmeyen belirtinin şiddet alanı soluk görünür. Kaydırıcı ile sayı kutusu birbirini günceller;
+        // şiddet değiştirilen belirti otomatik işaretlenir.
         document.querySelectorAll('.belirti-sec').forEach(cb => {
-            const alan = cb.closest('.border').querySelector('.siddet-alani');
-            const guncelle = () => alan.style.opacity = cb.checked ? 1 : .4;
+            const kutu = cb.closest('.border');
+            const alan = kutu.querySelector('.siddet-alani');
+            const kaydirici = kutu.querySelector('.siddet-kaydirici');
+            const sayi = kutu.querySelector('.siddet-sayi');
+            const guncelle = () => alan.style.opacity = cb.checked ? 1 : .55;
+            const sec = () => { if (!cb.checked) { cb.checked = true; guncelle(); } };
+            kaydirici.addEventListener('input', () => { sayi.value = kaydirici.value; sec(); });
+            sayi.addEventListener('input', () => {
+                const n = parseInt(sayi.value, 10);
+                if (n >= 1 && n <= 10) { kaydirici.value = n; sec(); }
+            });
+            sayi.addEventListener('change', () => {
+                let n = parseInt(sayi.value, 10);
+                if (isNaN(n)) n = 5;
+                n = Math.min(10, Math.max(1, n));
+                sayi.value = kaydirici.value = n;
+            });
             cb.addEventListener('change', guncelle);
             guncelle();
         });

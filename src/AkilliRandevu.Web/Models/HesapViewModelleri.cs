@@ -16,6 +16,12 @@ public class GirisViewModel
     public string Sifre { get; set; } = "";
 
     public string? ReturnUrl { get; set; }
+
+    /// <summary>
+    /// Giriş sekmesi: Hasta, Doktor ya da Yonetici. Seçilen sekme hesabın rolüyle uyuşmalı.
+    /// Boşsa (ör. eski bağlantılar) rol denetlenmez.
+    /// </summary>
+    public Rol? Rol { get; set; }
 }
 
 public class KayitViewModel

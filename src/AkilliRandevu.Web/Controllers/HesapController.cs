@@ -1,6 +1,7 @@
 ﻿using AkilliRandevu.Business.Abstract;
 using AkilliRandevu.Business.Concrete;
 using AkilliRandevu.Business.Dtos;
+using AkilliRandevu.Entities.Enums;
 using AkilliRandevu.Web.Infrastructure;
 using AkilliRandevu.Web.Models;
 using Microsoft.AspNetCore.Authentication;
@@ -25,12 +26,26 @@ public class HesapController : Controller
 
     [HttpGet]
     [AllowAnonymous]
-    public IActionResult Giris(string? returnUrl = null)
+    public IActionResult Giris(string? returnUrl = null, Rol? rol = null)
     {
         if (User.Identity?.IsAuthenticated == true)
             return RedirectToAction("Index", "Home");
-        return View(new GirisViewModel { ReturnUrl = returnUrl });
+        return View(new GirisViewModel { ReturnUrl = returnUrl, Rol = rol ?? Rol.Hasta });
     }
+
+    private static string RolGirisAdi(Rol r) => r switch
+    {
+        Rol.Hasta => "Hasta girişi",
+        Rol.Doktor => "Doktor girişi",
+        _ => "Yönetici girişi"
+    };
+
+    private static string RolHesapAdi(Rol r) => r switch
+    {
+        Rol.Hasta => "hasta",
+        Rol.Doktor => "doktor",
+        _ => "sistem yöneticisi"
+    };
 
     [HttpPost]
     [AllowAnonymous]
@@ -42,6 +57,12 @@ public class HesapController : Controller
         var sonuc = await _kullaniciService.GirisYapAsync(model.Eposta, model.Sifre);
         switch (sonuc.Durum)
         {
+            case GirisDurumu.Basarili when model.Rol is Rol secilen && sonuc.Kullanici!.Rol != secilen:
+                // Şifre doğru ama yanlış sekme: oturum açılmaz, doğru sekme söylenir.
+                ModelState.AddModelError("",
+                    $"Bu hesap bir {RolHesapAdi(sonuc.Kullanici.Rol)} hesabı. Lütfen \"{RolGirisAdi(sonuc.Kullanici.Rol)}\" sekmesini seçin.");
+                break;
+
             case GirisDurumu.Basarili:
                 await HttpContext.SignInAsync(
                     CookieAuthenticationDefaults.AuthenticationScheme,

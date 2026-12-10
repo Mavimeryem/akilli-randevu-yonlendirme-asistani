@@ -9,8 +9,18 @@ public record RandevuSatiri(Randevu Randevu, List<RandevuDurumu> Izinler);
 
 public class RandevuAlViewModel
 {
+    /// <summary>Doktoru olan iller (alfabetik).</summary>
+    public List<string> Iller { get; set; } = [];
+
+    /// <summary>Seçilen il; bölüm ve doktor listeleri bu ile göre süzülür.</summary>
+    public string? Il { get; set; }
+
+    /// <summary>Seçilen ildeki bölümler (il seçilmediyse tümü); her bölümün doktorları da o ildekilerdir.</summary>
     public List<Bolum> Bolumler { get; set; } = [];
     public int? BolumId { get; set; }
+
+    /// <summary>Belirti sonucundan gelen bölüm seçilen ilde yoksa adı (bilgi mesajı için).</summary>
+    public string? IldeOlmayanBolum { get; set; }
     public int? DoktorId { get; set; }
 
     /// <summary>Belirti yönlendirmesinden gelindiyse randevu bu kayda bağlanır.</summary>

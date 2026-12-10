@@ -22,9 +22,12 @@ public class BildirimController : Controller
         View(await _bildirim.KullaniciBildirimleriAsync(KullaniciId));
 
     [HttpPost]
-    public async Task<IActionResult> OkunduYap(int? id)
+    public async Task<IActionResult> OkunduYap(int? id, string? returnUrl)
     {
         await _bildirim.OkunduYapAsync(KullaniciId, id);
+        // Ortadaki bildirim penceresinden gelindiyse kullanıcı bulunduğu sayfada kalır (yalnızca site içi adres).
+        if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
+            return LocalRedirect(returnUrl);
         return RedirectToAction(nameof(Index));
     }
 }

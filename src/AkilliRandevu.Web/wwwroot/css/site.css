@@ -789,3 +789,145 @@ a.card:hover .ar-kart-ok {
     display: none;
   }
 }
+
+/* ---------- Ortada açılan pencereler (işlem mesajları, yeni bildirimler) ---------- */
+.ar-orta-zemin.js,
+#arBildirimPenceresi {
+  position: fixed;
+  inset: 0;
+  z-index: 1070;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(15, 42, 58, 0);
+  transition: background-color .2s ease;
+}
+
+.ar-orta-zemin[hidden] {
+  display: none !important;
+}
+
+.ar-orta-zemin.acik {
+  background: rgba(15, 42, 58, .35);
+}
+
+.ar-orta-pencere {
+  width: min(28rem, 100%);
+  padding: 1.5rem;
+  border-radius: 1.25rem;
+  box-shadow: 0 30px 70px rgba(15, 42, 58, .30);
+  transform: translateY(8px) scale(.98);
+  opacity: 0;
+  transition: transform .2s ease, opacity .2s ease;
+}
+
+.ar-orta-zemin.acik .ar-orta-pencere {
+  transform: none;
+  opacity: 1;
+}
+
+/* JS kapalıyken işlem mesajı sayfa akışında normal bir kutu olarak görünür */
+.ar-mesaj-penceresi:not(.js) {
+  margin-bottom: 1rem;
+}
+
+.ar-mesaj-penceresi:not(.js) .ar-orta-pencere {
+  width: 100%;
+  opacity: 1;
+  transform: none;
+  box-shadow: var(--ar-golge);
+}
+
+.ar-orta-mesaj {
+  display: flex;
+  align-items: flex-start;
+  gap: .9rem;
+  font-size: 1rem;
+}
+
+.ar-orta-ikon {
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 1.2rem;
+}
+
+.ar-orta-mesaj.basari .ar-orta-ikon {
+  color: #fff;
+  background: linear-gradient(135deg, #15803d, #22c55e);
+}
+
+.ar-orta-mesaj.hata .ar-orta-ikon {
+  color: #fff;
+  background: linear-gradient(135deg, #b91c1c, #ef4444);
+}
+
+.ar-orta-mesaj.hata {
+  border-color: #fecaca;
+}
+
+.ar-bildirim-listesi li {
+  padding: .7rem .85rem;
+  border: 1px solid var(--ar-cizgi);
+  border-left: 4px solid var(--ar-ana);
+  border-radius: .75rem;
+  background: var(--ar-zemin);
+}
+
+.ar-bildirim-listesi li + li {
+  margin-top: .5rem;
+}
+
+body.ar-orta-acik {
+  overflow: hidden;
+}
+
+/* ---------- Giriş: rol sekmeleri ---------- */
+.ar-rol-sekmeleri {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: .35rem;
+  padding: .35rem;
+  border-radius: 1rem;
+  background: var(--ar-zemin);
+  border: 1px solid var(--ar-cizgi);
+}
+
+.ar-rol-sekme {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .25rem;
+  padding: .6rem .25rem;
+  border-radius: .75rem;
+  font-size: .85rem;
+  font-weight: 600;
+  color: #475569;
+  cursor: pointer;
+  text-align: center;
+  transition: background-color .15s, color .15s, box-shadow .15s;
+}
+
+.ar-rol-sekme:hover {
+  color: var(--ar-baslik);
+  background: rgba(255, 255, 255, .7);
+}
+
+.btn-check:checked + .ar-rol-sekme {
+  color: var(--ar-ana-en-koyu);
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(15, 42, 58, .10);
+}
+
+.btn-check:checked + .ar-rol-sekme svg {
+  color: var(--ar-ana);
+}
+
+.btn-check:focus-visible + .ar-rol-sekme {
+  outline: 3px solid rgba(14, 116, 144, .55);
+  outline-offset: 2px;
+}

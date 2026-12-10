@@ -1,18 +1,39 @@
-﻿@model GirisViewModel
+﻿@using AkilliRandevu.Entities.Enums
+@model GirisViewModel
 @{
     ViewData["Title"] = "Giriş";
+    var secili = Model.Rol ?? Rol.Hasta;
+    var sekmeler = new (Rol Rol, string Ad, string Ikon, string Aciklama)[]
+    {
+        (Rol.Hasta, "Hasta", "kullanici", "Randevularınıza ve geçmişinize ulaşmak için giriş yapın."),
+        (Rol.Doktor, "Doktor", "takvim", "Takviminize ve hastalarınıza ulaşmak için giriş yapın."),
+        (Rol.Yonetici, "Yönetici", "kalkan", "Sistem yönetimi ve istatistikler için giriş yapın.")
+    };
 }
 
 <div class="row justify-content-center py-md-4">
-    <div class="col-md-7 col-lg-5">
+    <div class="col-md-8 col-lg-6 col-xl-5">
       <div class="ar-panel">
         <div class="text-center mb-4">
             <span class="ar-ikon-kutu ana mb-3"><partial name="_Ikon" model="@("arti")" /></span>
-            <h1 class="h3 mb-1">Tekrar hoş geldiniz</h1>
-            <p class="text-muted small mb-0">Randevularınıza ulaşmak için giriş yapın.</p>
+            <h1 class="h3 mb-1">Giriş yap</h1>
+            <p class="text-muted small mb-0" id="girisAciklama">@sekmeler.First(s => s.Rol == secili).Aciklama</p>
         </div>
 
         <form asp-action="Giris" method="post">
+            @* Rol sekmeleri: radyo düğmesi oldukları için JS olmadan da çalışır. *@
+            <div class="ar-rol-sekmeleri mb-4" role="radiogroup" aria-label="Giriş türü">
+                @foreach (var s in sekmeler)
+                {
+                    <input type="radio" class="btn-check" name="Rol" id="rol-@s.Rol" value="@s.Rol" autocomplete="off"
+                           checked="@(s.Rol == secili)" data-aciklama="@s.Aciklama" />
+                    <label class="ar-rol-sekme" for="rol-@s.Rol">
+                        <partial name="_Ikon" model="@s.Ikon" />
+                        <span>@s.Ad girişi</span>
+                    </label>
+                }
+            </div>
+
             <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
             <input type="hidden" asp-for="ReturnUrl" />
 
@@ -30,11 +51,14 @@
                 <span asp-validation-for="Sifre" class="text-danger"></span>
             </div>
 
-            <button type="submit" class="btn btn-primary btn-lg w-100">Giriş yap</button>
+            <button type="submit" class="btn btn-primary btn-lg w-100" id="girisBtn">Giriş yap</button>
         </form>
 
-        <p class="mt-4 mb-0 text-center small">
+        <p class="mt-4 mb-0 text-center small" id="kayitNotu" data-rol="Hasta" hidden="@(secili != Rol.Hasta)">
             Hesabınız yok mu? <a asp-action="Kayit" class="fw-semibold">Kayıt olun</a>
+        </p>
+        <p class="mt-4 mb-0 text-center small text-muted" id="personelNotu" hidden="@(secili == Rol.Hasta)">
+            Doktor ve yönetici hesaplarını sistem yöneticisi oluşturur.
         </p>
       </div>
     </div>
@@ -42,4 +66,13 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script>
+        // Sekme değişince açıklama ve alt notlar güncellenir.
+        document.querySelectorAll('.ar-rol-sekmeleri input[name="Rol"]').forEach(r => r.addEventListener('change', () => {
+            document.getElementById('girisAciklama').textContent = r.dataset.aciklama;
+            const hasta = r.value === 'Hasta';
+            document.getElementById('kayitNotu').hidden = !hasta;
+            document.getElementById('personelNotu').hidden = hasta;
+        }));
+    </script>
 }

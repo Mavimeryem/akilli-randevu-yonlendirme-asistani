@@ -8,6 +8,7 @@ erDiagram
     KULLANICI ||--o| DOKTOR : "1-1 (doktor ise)"
     KULLANICI ||--o{ BILDIRIM : "1-N alir"
     BOLUM ||--o{ DOKTOR : "1-N calistirir"
+    HASTANE ||--o{ DOKTOR : "1-N (il secimi)"
     HASTA ||--o{ RANDEVU : "1-N alir"
     DOKTOR ||--o{ RANDEVU : "1-N verir"
     HASTA ||--o{ BELIRTI_KAYDI : "1-N girer"
@@ -41,10 +42,16 @@ erDiagram
         date DogumTarihi
         int Cinsiyet
     }
+    HASTANE {
+        int Id PK
+        string Ad
+        string Il "indeksli"
+    }
     DOKTOR {
         int Id PK
         int KullaniciId FK,UK
         int BolumId FK
+        int HastaneId FK
         string Unvan
     }
     BOLUM {
@@ -136,6 +143,7 @@ erDiagram
 | Kullanici – Doktor | 1-1 | `Doktor.KullaniciId` FK + benzersiz |
 | Kullanici – Bildirim | 1-N | `Bildirim.KullaniciId` FK |
 | Bolum – Doktor | 1-N | `Doktor.BolumId` FK |
+| Hastane – Doktor | 1-N | `Doktor.HastaneId` FK, RESTRICT (doktoru olan hastane silinemez) |
 | Hasta – Randevu | 1-N | `Randevu.HastaId` FK |
 | Doktor – Randevu | 1-N | `Randevu.DoktorId` FK |
 | Hasta – BelirtiKaydi | 1-N | `BelirtiKaydi.HastaId` FK |
@@ -152,4 +160,4 @@ erDiagram
 
 - **1NF:** Her alan tek değer tutar. Bir kayıttaki birden fazla belirti virgülle tek sütuna yazılmaz, `BelirtiKaydiBelirti` tablosunda ayrı satırlar olarak tutulur.
 - **2NF:** Birleşik anahtarlı tablolarda (`BelirtiBolum`, `BelirtiKaydiBelirti`) anahtar dışı alanlar (`AgirlikPuani`, `Siddet`) anahtarın tamamına bağlıdır, bir parçasına değil.
-- **3NF:** Geçişli bağımlılık yoktur. Örneğin randevunun bölümü `Randevu` tablosunda tutulmaz, çünkü bölüm doktordan belirlenir (Randevu → Doktor → Bolum). Hastanın adı ve soyadı `Hasta` tablosunda tekrar edilmez, `Kullanici` tablosundan gelir.
+- **3NF:** Geçişli bağımlılık yoktur. İl doktorda değil `Hastane` tablosunda tutulur (Doktor → Hastane → İl). Örneğin randevunun bölümü `Randevu` tablosunda tutulmaz, çünkü bölüm doktordan belirlenir (Randevu → Doktor → Bolum). Hastanın adı ve soyadı `Hasta` tablosunda tekrar edilmez, `Kullanici` tablosundan gelir.

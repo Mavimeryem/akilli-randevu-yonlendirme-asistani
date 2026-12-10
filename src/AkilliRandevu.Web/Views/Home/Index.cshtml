@@ -60,6 +60,33 @@
         </div>
     </section>
 
+    <div class="row row-cols-1 row-cols-md-3 g-3 mb-5">
+        <div class="col">
+            <a class="card h-100 text-decoration-none" asp-controller="Hesap" asp-action="Giris" asp-route-rol="Hasta">
+                <div class="card-body p-4 d-flex gap-3 align-items-center">
+                    <span class="ar-ikon-kutu ana"><partial name="_Ikon" model="@("kullanici")" /></span>
+                    <div><div class="fw-bold text-body">Hasta girişi</div><div class="small text-muted">Randevu al, belirti gir, geçmişini gör</div></div>
+                </div>
+            </a>
+        </div>
+        <div class="col">
+            <a class="card h-100 text-decoration-none" asp-controller="Hesap" asp-action="Giris" asp-route-rol="Doktor">
+                <div class="card-body p-4 d-flex gap-3 align-items-center">
+                    <span class="ar-ikon-kutu"><partial name="_Ikon" model="@("takvim")" /></span>
+                    <div><div class="fw-bold text-body">Doktor girişi</div><div class="small text-muted">Takvim, hastalar, sıra panosu</div></div>
+                </div>
+            </a>
+        </div>
+        <div class="col">
+            <a class="card h-100 text-decoration-none" asp-controller="Hesap" asp-action="Giris" asp-route-rol="Yonetici">
+                <div class="card-body p-4 d-flex gap-3 align-items-center">
+                    <span class="ar-ikon-kutu"><partial name="_Ikon" model="@("kalkan")" /></span>
+                    <div><div class="fw-bold text-body">Sistem yöneticisi girişi</div><div class="small text-muted">İstatistik, kullanıcılar, kayıtlar</div></div>
+                </div>
+            </a>
+        </div>
+    </div>
+
     <h2 class="h4 text-center mb-4">Nasıl çalışır?</h2>
     <div class="row row-cols-1 row-cols-md-3 g-4 mb-5">
         <div class="col">

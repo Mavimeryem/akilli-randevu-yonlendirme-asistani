@@ -14,7 +14,7 @@ Hasta belirtilerini girer, sistem uygun polikliniği önerir (kural tabanlı + i
 
 | Rol | Yapabilecekleri |
 |---|---|
-| **Hasta** | Kayıt ve giriş · e-postaya gelen kodla şifre sıfırlama · belirti seçme, şiddet ve açıklama girme · bölüm önerisi ve aciliyet uyarısı · isteğe bağlı yapay zekâ değerlendirmesi (açık onayla) · boş saatten randevu alma ve iptal · kendi geçmişini filtreleme · bildirimler |
+| **Hasta** | Kayıt ve giriş (Hasta / Doktor / Yönetici sekmeli giriş sayfası) · il seçerek randevu · e-postaya gelen kodla şifre sıfırlama · belirti seçme, şiddet ve açıklama girme · bölüm önerisi ve aciliyet uyarısı · isteğe bağlı yapay zekâ değerlendirmesi (açık onayla) · boş saatten randevu alma ve iptal · kendi geçmişini filtreleme · bildirimler |
 | **Doktor** | Günlük slot takvimi · randevu onaylama, tamamlama, gelmedi işaretleme · muayene notu · yalnızca kendi hastalarının geçmişi · sıra panosu |
 | **Yönetici** | Tüm randevular ve kullanıcılar · istatistikler (yoğunluk, doluluk, iptal/gelmeme, bekleme) ve CSV dışa aktarma · e-posta gönderim kayıtları · hasta geçmişi erişim izleri |
 

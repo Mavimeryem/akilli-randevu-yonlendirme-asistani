@@ -99,13 +99,30 @@
     </header>
     <div class="container">
         <main id="icerik" tabindex="-1" class="pb-3">
+            @* İşlem mesajları ekranın ortasında açılır (bildirim.js); JS kapalıysa sayfanın üstünde görünür. *@
             @if (TempData["Mesaj"] is string mesaj)
             {
-                <div class="alert alert-success" role="status">@mesaj</div>
+                <div class="ar-orta-zemin ar-mesaj-penceresi" data-tur="basari">
+                    <div class="ar-orta-pencere ar-orta-mesaj card basari" role="status">
+                        <span class="ar-orta-ikon" aria-hidden="true">✓</span>
+                        <div class="flex-grow-1">@mesaj</div>
+                        <button type="button" class="btn-close" data-kapat aria-label="Kapat"></button>
+                    </div>
+                </div>
             }
             @if (TempData["Hata"] is string hata)
             {
-                <div class="alert alert-danger" role="alert">@hata</div>
+                <div class="ar-orta-zemin ar-mesaj-penceresi" data-tur="hata">
+                    <div class="ar-orta-pencere ar-orta-mesaj card hata" role="alert">
+                        <span class="ar-orta-ikon" aria-hidden="true">!</span>
+                        <div class="flex-grow-1">@hata</div>
+                        <button type="button" class="btn-close" data-kapat aria-label="Kapat"></button>
+                    </div>
+                </div>
+            }
+            @if (User.Identity?.IsAuthenticated == true && ViewContext.RouteData.Values["controller"] as string != "Bildirim")
+            {
+                @await Component.InvokeAsync("YeniBildirimler")
             }
             @RenderBody()
         </main>
@@ -130,6 +147,7 @@
         <partial name="_SohbetAsistani" />
         <script src="~/js/sohbet.js" asp-append-version="true"></script>
     }
+    <script src="~/js/bildirim.js" asp-append-version="true"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>

@@ -1,0 +1,36 @@
+@model AkilliRandevu.Web.ViewComponents.YeniBildirimlerModeli
+@inject AkilliRandevu.Business.Abstract.ISaat Saat
+@{
+    var donus = Context.Request.Path + Context.Request.QueryString;
+}
+@* Ortada açılan "yeni bildirimler" penceresi. Gösterilip gösterilmeyeceğine bildirim.js karar verir. *@
+<div class="ar-orta-zemin" id="arBildirimPenceresi" data-son-id="@Model.SonOkunmamislar.Max(b => b.Id)"
+     data-kullanici="@Model.KullaniciId" hidden>
+    <section class="ar-orta-pencere card" role="dialog" aria-modal="true" aria-labelledby="arBildirimBaslik">
+        <div class="d-flex align-items-center gap-3 mb-3">
+            <span class="ar-ikon-kutu ana"><partial name="_Ikon" model="@("zil")" /></span>
+            <div class="flex-grow-1">
+                <h2 class="h5 mb-0" id="arBildirimBaslik">Yeni bildirimleriniz</h2>
+                <div class="small text-muted">@Model.ToplamOkunmamis okunmamış bildirim</div>
+            </div>
+            <button type="button" class="btn-close" data-kapat aria-label="Kapat"></button>
+        </div>
+        <ul class="list-unstyled mb-3 ar-bildirim-listesi">
+            @foreach (var b in Model.SonOkunmamislar)
+            {
+                <li>
+                    <div class="fw-semibold">@b.Baslik</div>
+                    <div class="small">@b.Mesaj</div>
+                    <div class="small text-muted">@Saat.YereleCevir(b.OlusturmaTarihi).ToString("dd.MM.yyyy HH:mm")</div>
+                </li>
+            }
+        </ul>
+        <div class="d-flex flex-wrap gap-2 justify-content-end">
+            <form asp-controller="Bildirim" asp-action="OkunduYap" method="post" class="m-0">
+                <input type="hidden" name="returnUrl" value="@donus" />
+                <button type="submit" class="btn btn-outline-secondary" data-kaydet>Okundu say</button>
+            </form>
+            <a class="btn btn-primary" asp-controller="Bildirim" asp-action="Index" data-kaydet>Tümünü gör</a>
+        </div>
+    </section>
+</div>
